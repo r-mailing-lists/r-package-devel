@@ -2223,3 +2223,612 @@ notes.
 	[[alternative HTML version deleted]]
 
 
+From kry|ov@r00t @end|ng |rom gm@||@com  Sun Nov 29 18:28:55 2026
+From: kry|ov@r00t @end|ng |rom gm@||@com (Ivan Krylov)
+Date: Sun, 29 Nov 2026 20:28:55 +0300
+Subject: [R-pkg-devel] 
+ Which rhub "container" should be used to replicate an
+ error on Debian machine?
+In-Reply-To: <CADtpigagig8Z0aCk0SGmhHUunEK47++1jEFaxY58j5NeCaivsg@mail.gmail.com>
+References: <CADtpigagig8Z0aCk0SGmhHUunEK47++1jEFaxY58j5NeCaivsg@mail.gmail.com>
+Message-ID: <20261129202855.00506b3f@Tarkus>
+
+? Thu, 26 Nov 2026 22:32:41 -0700
+Carl Schwarz <cschwarzstatsfuca at gmail.com> ?????:
+
+> When I submit to CRAN it fails on a Debian machine with message
+>  Debian:
+> <https://win-builder.r-project.org/incoming_pretest/SPAS_2026.12.2_20261127_035904/Debian/00check.log>
+> 
+> which says that
+> R was compiled by
+>     Debian clang version 23.1.4 (2)
+>     Debian flang version 23.1.4 (2)
+
+This machine is most similar to the "r-devel-linux-x86_64-debian-clang"
+CRAN check flavour: 
+https://cran.r-project.org/web/checks/check_flavors.html#r-devel-linux-x86_64-debian-clang
+
+None of the R-hub containers are really similar to it (debian-clang
+uses Trixie, the stable version, not Forky, the next one currently in
+testing). Even ubuntu-next (26.04LTS) only has pandoc 3.7 instead of
+3.14 installed on CRAN [*].
+
+Since all you need to reproduce the problem is the new Pandoc, you
+could try reproducing the problem locally with the binary from
+https://pandoc.org/installing.html (with or without a bwrap
+sandbox or a container).
+
+-- 
+Best regards,
+Ivan
+
+[*] See the 'rcheckserver' *.deb meta-package described at
+https://cran.r-project.org/web/packages/external_libs.html
+
+
+From @pencer@gr@ve@ @end|ng |rom e||ect|vede|en@e@org  Mon Nov 30 00:13:49 2026
+From: @pencer@gr@ve@ @end|ng |rom e||ect|vede|en@e@org (Spencer Graves)
+Date: Sun, 29 Nov 2026 17:13:49 -0600
+Subject: [R-pkg-devel] evaluating test coverage?
+Message-ID: <af03c869-70ad-4126-ad5b-17bf949d0b58@effectivedefense.org>
+
+Hello All,
+
+
+What are current best practices for evaluating test coverage with Github Action?
+
+
+Fourteen months ago Jouni Helske was using covr with bssm. I've cloned his "github.com/helske/bssm" to:
+
+
+https://github.com/sbgraves237/bssm
+
+
+This now stops with an error like:
+
+
+Run covr::codecov()
+   covr::codecov()
+   shell: /usr/local/bin/Rscript {0}
+   env:
+     GITHUB_PAT: ***
+     R_KEEP_PKG_SOURCE: yes
+     R_LIBS_USER: /Users/runner/work/_temp/Library
+     TZ: UTC
+     _R_CHECK_SYSTEM_CLOCK_: FALSE
+     NOT_CRAN: true
+     RSPM: https://packagemanager.posit.co/cran/latest
+     RENV_CONFIG_REPOS_OVERRIDE: https://packagemanager.posit.co/cran/latest
+     R_LIB_FOR_PAK: /Library/Frameworks/R.framework/Resources/site-library
+Error: Error: Can't request an upload from Codecov.
+? HTTP 400 Bad Request.
+? Codecov replied:
+{"message":"Token required - not valid tokenless upload"}
+Execution halted
+Error: Process completed with exit code 1.
+
+
+I think that "R-CMD-check.yaml" and "test-coverage.yaml" in ".github/workflows" need to be modified, but this feels like do-it-yourself lobotomy for me, so I'm asking for help.
+
+
+Thanks, Spencer Graves
+
+
+From roy@mende|@@ohn @end|ng |rom no@@@gov  Mon Nov 30 00:24:13 2026
+From: roy@mende|@@ohn @end|ng |rom no@@@gov (Roy Mendelssohn - NOAA Federal)
+Date: Sun, 29 Nov 2026 15:24:13 -0800
+Subject: [R-pkg-devel] evaluating test coverage?
+In-Reply-To: <af03c869-70ad-4126-ad5b-17bf949d0b58@effectivedefense.org>
+References: <af03c869-70ad-4126-ad5b-17bf949d0b58@effectivedefense.org>
+Message-ID: <BC7E886F-7420-4565-8205-41E32F79F39C@noaa.gov>
+
+Hi Spencer:
+
+I am not an expert on this,  but my reading is you need a Github token for that to work,  the simplest way I know of setting the token is:
+
+usethis::create_github_token()
+
+
+-Roy
+
+
+> On Nov 29, 2026, at 3:13?PM, Spencer Graves <spencer.graves at effectivedefense.org> wrote:
+> 
+> Hello All,
+> 
+> 
+> What are current best practices for evaluating test coverage with Github Action?
+> 
+> 
+> Fourteen months ago Jouni Helske was using covr with bssm. I've cloned his "github.com/helske/bssm" to:
+> 
+> 
+> https://github.com/sbgraves237/bssm
+> 
+> 
+> This now stops with an error like:
+> 
+> 
+> Run covr::codecov()
+>  covr::codecov()
+>  shell: /usr/local/bin/Rscript {0}
+>  env:
+>    GITHUB_PAT: ***
+>    R_KEEP_PKG_SOURCE: yes
+>    R_LIBS_USER: /Users/runner/work/_temp/Library
+>    TZ: UTC
+>    _R_CHECK_SYSTEM_CLOCK_: FALSE
+>    NOT_CRAN: true
+>    RSPM: https://packagemanager.posit.co/cran/latest
+>    RENV_CONFIG_REPOS_OVERRIDE: https://packagemanager.posit.co/cran/latest
+>    R_LIB_FOR_PAK: /Library/Frameworks/R.framework/Resources/site-library
+> Error: Error: Can't request an upload from Codecov.
+> ? HTTP 400 Bad Request.
+> ? Codecov replied:
+> {"message":"Token required - not valid tokenless upload"}
+> Execution halted
+> Error: Process completed with exit code 1.
+> 
+> 
+> I think that "R-CMD-check.yaml" and "test-coverage.yaml" in ".github/workflows" need to be modified, but this feels like do-it-yourself lobotomy for me, so I'm asking for help.
+> 
+> 
+> Thanks, Spencer Graves
+> 
+> ______________________________________________
+> R-package-devel at r-project.org mailing list
+> https://stat.ethz.ch/mailman/listinfo/r-package-devel
+
+
+From roy@mende|@@ohn @end|ng |rom no@@@gov  Mon Nov 30 00:27:02 2026
+From: roy@mende|@@ohn @end|ng |rom no@@@gov (Roy Mendelssohn - NOAA Federal)
+Date: Sun, 29 Nov 2026 15:27:02 -0800
+Subject: [R-pkg-devel] evaluating test coverage?
+In-Reply-To: <BC7E886F-7420-4565-8205-41E32F79F39C@noaa.gov>
+References: <af03c869-70ad-4126-ad5b-17bf949d0b58@effectivedefense.org>
+ <BC7E886F-7420-4565-8205-41E32F79F39C@noaa.gov>
+Message-ID: <582F38C7-3322-494F-A256-93DE8AE7BF72@noaa.gov>
+
+Sorry that was only half an answer.
+
+Make certain you are logged into Gthub before running that command.  It will open a browser to generate a token,  copy that token,
+
+Then to secure the token,  do:
+
+gitcreds::gitcreds_set()
+
+You can verify the setup by:
+
+usethis::git_sitrep()
+
+Hope this fixes the problem
+
+-Roy
+
+
+> On Nov 29, 2026, at 3:24?PM, Roy Mendelssohn - NOAA Federal <roy.mendelssohn at noaa.gov> wrote:
+> 
+> Hi Spencer:
+> 
+> I am not an expert on this,  but my reading is you need a Github token for that to work,  the simplest way I know of setting the token is:
+> 
+> usethis::create_github_token()
+> 
+> 
+> -Roy
+> 
+> 
+>> On Nov 29, 2026, at 3:13?PM, Spencer Graves <spencer.graves at effectivedefense.org> wrote:
+>> 
+>> Hello All,
+>> 
+>> 
+>> What are current best practices for evaluating test coverage with Github Action?
+>> 
+>> 
+>> Fourteen months ago Jouni Helske was using covr with bssm. I've cloned his "github.com/helske/bssm" to:
+>> 
+>> 
+>> https://github.com/sbgraves237/bssm
+>> 
+>> 
+>> This now stops with an error like:
+>> 
+>> 
+>> Run covr::codecov()
+>> covr::codecov()
+>> shell: /usr/local/bin/Rscript {0}
+>> env:
+>>   GITHUB_PAT: ***
+>>   R_KEEP_PKG_SOURCE: yes
+>>   R_LIBS_USER: /Users/runner/work/_temp/Library
+>>   TZ: UTC
+>>   _R_CHECK_SYSTEM_CLOCK_: FALSE
+>>   NOT_CRAN: true
+>>   RSPM: https://packagemanager.posit.co/cran/latest
+>>   RENV_CONFIG_REPOS_OVERRIDE: https://packagemanager.posit.co/cran/latest
+>>   R_LIB_FOR_PAK: /Library/Frameworks/R.framework/Resources/site-library
+>> Error: Error: Can't request an upload from Codecov.
+>> ? HTTP 400 Bad Request.
+>> ? Codecov replied:
+>> {"message":"Token required - not valid tokenless upload"}
+>> Execution halted
+>> Error: Process completed with exit code 1.
+>> 
+>> 
+>> I think that "R-CMD-check.yaml" and "test-coverage.yaml" in ".github/workflows" need to be modified, but this feels like do-it-yourself lobotomy for me, so I'm asking for help.
+>> 
+>> 
+>> Thanks, Spencer Graves
+>> 
+>> ______________________________________________
+>> R-package-devel at r-project.org mailing list
+>> https://stat.ethz.ch/mailman/listinfo/r-package-devel
+> 
+
+
+From @pencer@gr@ve@ @end|ng |rom e||ect|vede|en@e@org  Mon Nov 30 00:35:03 2026
+From: @pencer@gr@ve@ @end|ng |rom e||ect|vede|en@e@org (Spencer Graves)
+Date: Sun, 29 Nov 2026 17:35:03 -0600
+Subject: [R-pkg-devel] evaluating test coverage?
+In-Reply-To: <582F38C7-3322-494F-A256-93DE8AE7BF72@noaa.gov>
+References: <af03c869-70ad-4126-ad5b-17bf949d0b58@effectivedefense.org>
+ <BC7E886F-7420-4565-8205-41E32F79F39C@noaa.gov>
+ <582F38C7-3322-494F-A256-93DE8AE7BF72@noaa.gov>
+Message-ID: <2ce7ca10-2a0d-48ed-95d4-80d6483cc349@effectivedefense.org>
+
+Logged into "https://github.com/sbgraves237/bssm", what do I do to create an opportunity to input something like, "gitcreds::gitcreds_set()"?
+
+
+Thanks, spencer
+
+
+On 11/29/26 17:27, Roy Mendelssohn - NOAA Federal wrote:
+> Sorry that was only half an answer.
+> 
+> Make certain you are logged into Gthub before running that command.  It will open a browser to generate a token,  copy that token,
+> 
+> Then to secure the token,  do:
+> 
+> gitcreds::gitcreds_set()
+> 
+> You can verify the setup by:
+> 
+> usethis::git_sitrep()
+> 
+> Hope this fixes the problem
+> 
+> -Roy
+> 
+> 
+>> On Nov 29, 2026, at 3:24?PM, Roy Mendelssohn - NOAA Federal <roy.mendelssohn at noaa.gov> wrote:
+>>
+>> Hi Spencer:
+>>
+>> I am not an expert on this,  but my reading is you need a Github token for that to work,  the simplest way I know of setting the token is:
+>>
+>> usethis::create_github_token()
+>>
+>>
+>> -Roy
+>>
+>>
+>>> On Nov 29, 2026, at 3:13?PM, Spencer Graves <spencer.graves at effectivedefense.org> wrote:
+>>>
+>>> Hello All,
+>>>
+>>>
+>>> What are current best practices for evaluating test coverage with Github Action?
+>>>
+>>>
+>>> Fourteen months ago Jouni Helske was using covr with bssm. I've cloned his "github.com/helske/bssm" to:
+>>>
+>>>
+>>> https://github.com/sbgraves237/bssm
+>>>
+>>>
+>>> This now stops with an error like:
+>>>
+>>>
+>>> Run covr::codecov()
+>>> covr::codecov()
+>>> shell: /usr/local/bin/Rscript {0}
+>>> env:
+>>>    GITHUB_PAT: ***
+>>>    R_KEEP_PKG_SOURCE: yes
+>>>    R_LIBS_USER: /Users/runner/work/_temp/Library
+>>>    TZ: UTC
+>>>    _R_CHECK_SYSTEM_CLOCK_: FALSE
+>>>    NOT_CRAN: true
+>>>    RSPM: https://packagemanager.posit.co/cran/latest
+>>>    RENV_CONFIG_REPOS_OVERRIDE: https://packagemanager.posit.co/cran/latest
+>>>    R_LIB_FOR_PAK: /Library/Frameworks/R.framework/Resources/site-library
+>>> Error: Error: Can't request an upload from Codecov.
+>>> ? HTTP 400 Bad Request.
+>>> ? Codecov replied:
+>>> {"message":"Token required - not valid tokenless upload"}
+>>> Execution halted
+>>> Error: Process completed with exit code 1.
+>>>
+>>>
+>>> I think that "R-CMD-check.yaml" and "test-coverage.yaml" in ".github/workflows" need to be modified, but this feels like do-it-yourself lobotomy for me, so I'm asking for help.
+>>>
+>>>
+>>> Thanks, Spencer Graves
+>>>
+>>> ______________________________________________
+>>> R-package-devel at r-project.org mailing list
+>>> https://stat.ethz.ch/mailman/listinfo/r-package-devel
+>>
+>
+
+
+From edd @end|ng |rom deb|@n@org  Mon Nov 30 00:45:12 2026
+From: edd @end|ng |rom deb|@n@org (Dirk Eddelbuettel)
+Date: Sun, 29 Nov 2026 17:45:12 -0600
+Subject: [R-pkg-devel] evaluating test coverage?
+In-Reply-To: <BC7E886F-7420-4565-8205-41E32F79F39C@noaa.gov>
+References: <af03c869-70ad-4126-ad5b-17bf949d0b58@effectivedefense.org>
+ <BC7E886F-7420-4565-8205-41E32F79F39C@noaa.gov>
+Message-ID: <27404.47368.145415.548880@paul.eddelbuettel.com>
+
+
+On 29 November 2026 at 15:24, Roy Mendelssohn - NOAA Federal via R-package-devel wrote:
+| I am not an expert on this,  but my reading is you need a Github token for that to work,  the simplest way I know of setting the token is:
+| 
+| usethis::create_github_token()
+
+Almost but not quite. You need a token __for the coverage service__ that is
+requested, here codecov. The error message is plain:
+
+| > ? Codecov replied:
+| > {"message":"Token required - not valid tokenless upload"}
+
+You can request a codecov token at
+
+   https://app.codecov.io/account/github/${YOURNAMEHERE}/org-upload-token
+
+replacing ${YOURNAMEHERE} with your actual (github) account name.
+
+I went through this for some of my repos a few months ago and it is a bit of
+a pain in the rear as you need to do at least these steps:
+
+  - go to codecov.io and request an API token
+  - register the token correctly at the github site
+  - log into codecov and _explicitly_ reactive coverage
+  - possible more I forget now
+
+and if you do all that then things still work and you get updated coverage
+(see eg repos for Rcpp and RcppArmadillo).
+
+In short, codecov.io makes it reasonably clear that they are a commercial
+service so you have to out of your way to request the free coverage analysis
+for an open source repo. At https://app.codecov.io/github/${YOURNAMEHERE} you
+can see which repos are active and which once where but may now be dormant
+given that codecov.io switched at some points years ago to requiring tokens.
+
+Dirk
+
+-- 
+dirk.eddelbuettel.com | @eddelbuettel | edd at debian.org
+
+
+From roy@mende|@@ohn @end|ng |rom no@@@gov  Mon Nov 30 00:46:15 2026
+From: roy@mende|@@ohn @end|ng |rom no@@@gov (Roy Mendelssohn - NOAA Federal)
+Date: Sun, 29 Nov 2026 15:46:15 -0800
+Subject: [R-pkg-devel] evaluating test coverage?
+In-Reply-To: <2ce7ca10-2a0d-48ed-95d4-80d6483cc349@effectivedefense.org>
+References: <af03c869-70ad-4126-ad5b-17bf949d0b58@effectivedefense.org>
+ <BC7E886F-7420-4565-8205-41E32F79F39C@noaa.gov>
+ <582F38C7-3322-494F-A256-93DE8AE7BF72@noaa.gov>
+ <2ce7ca10-2a0d-48ed-95d4-80d6483cc349@effectivedefense.org>
+Message-ID: <964DC010-2E85-46DB-B7B4-0291649CC62B@noaa.gov>
+
+You must be logged into your own Github account.   When I run the command,  and I am already logged in,  I get a screen like the attached, which I hope comes through,  it confirms your password.
+
+So first,  in your default browser,  log into your Github account.
+
+Then run the command in R.  It will then guide you to generate a token.  Copy and save that token,  and then use the next command to secure the token.
+
+Let me know if that works.
+
+-Roy
+
+
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: Screenshot 2026-11-29 at 3.45.32?PM.png
+Type: image/png
+Size: 122549 bytes
+Desc: not available
+URL: <https://stat.ethz.ch/pipermail/r-package-devel/attachments/20261129/ea4817f7/attachment.png>
+
+-------------- next part --------------
+
+
+> On Nov 29, 2026, at 3:35?PM, Spencer Graves <spencer.graves at effectivedefense.org> wrote:
+> 
+> Logged into "https://github.com/sbgraves237/bssm", what do I do to create an opportunity to input something like, "gitcreds::gitcreds_set()"?
+> 
+> 
+> Thanks, spencer
+> 
+> 
+> On 11/29/26 17:27, Roy Mendelssohn - NOAA Federal wrote:
+>> Sorry that was only half an answer.
+>> Make certain you are logged into Gthub before running that command.  It will open a browser to generate a token,  copy that token,
+>> Then to secure the token,  do:
+>> gitcreds::gitcreds_set()
+>> You can verify the setup by:
+>> usethis::git_sitrep()
+>> Hope this fixes the problem
+>> -Roy
+>>> On Nov 29, 2026, at 3:24?PM, Roy Mendelssohn - NOAA Federal <roy.mendelssohn at noaa.gov> wrote:
+>>> 
+>>> Hi Spencer:
+>>> 
+>>> I am not an expert on this,  but my reading is you need a Github token for that to work,  the simplest way I know of setting the token is:
+>>> 
+>>> usethis::create_github_token()
+>>> 
+>>> 
+>>> -Roy
+>>> 
+>>> 
+>>>> On Nov 29, 2026, at 3:13?PM, Spencer Graves <spencer.graves at effectivedefense.org> wrote:
+>>>> 
+>>>> Hello All,
+>>>> 
+>>>> 
+>>>> What are current best practices for evaluating test coverage with Github Action?
+>>>> 
+>>>> 
+>>>> Fourteen months ago Jouni Helske was using covr with bssm. I've cloned his "github.com/helske/bssm" to:
+>>>> 
+>>>> 
+>>>> https://github.com/sbgraves237/bssm
+>>>> 
+>>>> 
+>>>> This now stops with an error like:
+>>>> 
+>>>> 
+>>>> Run covr::codecov()
+>>>> covr::codecov()
+>>>> shell: /usr/local/bin/Rscript {0}
+>>>> env:
+>>>>   GITHUB_PAT: ***
+>>>>   R_KEEP_PKG_SOURCE: yes
+>>>>   R_LIBS_USER: /Users/runner/work/_temp/Library
+>>>>   TZ: UTC
+>>>>   _R_CHECK_SYSTEM_CLOCK_: FALSE
+>>>>   NOT_CRAN: true
+>>>>   RSPM: https://packagemanager.posit.co/cran/latest
+>>>>   RENV_CONFIG_REPOS_OVERRIDE: https://packagemanager.posit.co/cran/latest
+>>>>   R_LIB_FOR_PAK: /Library/Frameworks/R.framework/Resources/site-library
+>>>> Error: Error: Can't request an upload from Codecov.
+>>>> ? HTTP 400 Bad Request.
+>>>> ? Codecov replied:
+>>>> {"message":"Token required - not valid tokenless upload"}
+>>>> Execution halted
+>>>> Error: Process completed with exit code 1.
+>>>> 
+>>>> 
+>>>> I think that "R-CMD-check.yaml" and "test-coverage.yaml" in ".github/workflows" need to be modified, but this feels like do-it-yourself lobotomy for me, so I'm asking for help.
+>>>> 
+>>>> 
+>>>> Thanks, Spencer Graves
+>>>> 
+>>>> ______________________________________________
+>>>> R-package-devel at r-project.org mailing list
+>>>> https://stat.ethz.ch/mailman/listinfo/r-package-devel
+>>> 
+
+
+From roy@mende|@@ohn @end|ng |rom no@@@gov  Mon Nov 30 00:48:28 2026
+From: roy@mende|@@ohn @end|ng |rom no@@@gov (Roy Mendelssohn - NOAA Federal)
+Date: Sun, 29 Nov 2026 15:48:28 -0800
+Subject: [R-pkg-devel] evaluating test coverage?
+In-Reply-To: <27404.47368.145415.548880@paul.eddelbuettel.com>
+References: <af03c869-70ad-4126-ad5b-17bf949d0b58@effectivedefense.org>
+ <BC7E886F-7420-4565-8205-41E32F79F39C@noaa.gov>
+ <27404.47368.145415.548880@paul.eddelbuettel.com>
+Message-ID: <303A8DF4-DCEE-42BB-B57B-CCE4E8932F90@noaa.gov>
+
+Thanks!  I came close.  As I said I am no expert on this,  I just have this in my notes in general when I have a similar problem.  Just thought not a lot of people may be reading this list this time on a Sunday in the states.
+
+Hope it gets resolved.
+
+-Roy
+
+> On Nov 29, 2026, at 3:45?PM, Dirk Eddelbuettel <edd at debian.org> wrote:
+> 
+> 
+> On 29 November 2026 at 15:24, Roy Mendelssohn - NOAA Federal via R-package-devel wrote:
+> | I am not an expert on this,  but my reading is you need a Github token for that to work,  the simplest way I know of setting the token is:
+> | 
+> | usethis::create_github_token()
+> 
+> Almost but not quite. You need a token __for the coverage service__ that is
+> requested, here codecov. The error message is plain:
+> 
+> | > ? Codecov replied:
+> | > {"message":"Token required - not valid tokenless upload"}
+> 
+> You can request a codecov token at
+> 
+>   https://app.codecov.io/account/github/${YOURNAMEHERE}/org-upload-token
+> 
+> replacing ${YOURNAMEHERE} with your actual (github) account name.
+> 
+> I went through this for some of my repos a few months ago and it is a bit of
+> a pain in the rear as you need to do at least these steps:
+> 
+>  - go to codecov.io and request an API token
+>  - register the token correctly at the github site
+>  - log into codecov and _explicitly_ reactive coverage
+>  - possible more I forget now
+> 
+> and if you do all that then things still work and you get updated coverage
+> (see eg repos for Rcpp and RcppArmadillo).
+> 
+> In short, codecov.io makes it reasonably clear that they are a commercial
+> service so you have to out of your way to request the free coverage analysis
+> for an open source repo. At https://app.codecov.io/github/${YOURNAMEHERE} you
+> can see which repos are active and which once where but may now be dormant
+> given that codecov.io switched at some points years ago to requiring tokens.
+> 
+> Dirk
+> 
+> -- 
+> dirk.eddelbuettel.com | @eddelbuettel | edd at debian.org
+
+
+From @ergue|@@oko| @end|ng |rom gm@||@com  Mon Nov 30 10:20:05 2026
+From: @ergue|@@oko| @end|ng |rom gm@||@com (Serguei Sokol)
+Date: Mon, 30 Nov 2026 10:20:05 +0100
+Subject: [R-pkg-devel] Inconsistent long-running example
+In-Reply-To: <CAKKtRk__DE=s3ydNwQqLfyNsCRp-Lm6zvdHmDP1Jq_2o-zJL2Q@mail.gmail.com>
+References: <CAKKtRk__DE=s3ydNwQqLfyNsCRp-Lm6zvdHmDP1Jq_2o-zJL2Q@mail.gmail.com>
+Message-ID: <b3b38ab8-346f-497c-a28a-d780b8e69f28@gmail.com>
+
+Hi Derek,
+
+Even winbuild reports 21 s for your examples which is beyond allowed 10 
+s. What is usually advised in this situation is that you drastically 
+downsize your examples to run on tiny cases to show just how to use, not 
+how well it runs on real problems.
+
+Best,
+Serguei.
+
+Le 26/11/2026 ? 23:55, Derek Ogle a ?crit?:
+> I submitted a new version of my FSA package to CRAN earlier today. It was
+> rejected on pre-check with examples that exceeded 10s (apparently due to
+> examples for one function) on Windows. Earlier in the day I had checked the
+> package (prior to submitting to CRAN) on R-Winbuilder a handful of times.
+> The same NOTE about examples exceeding 10s appeared only once, but not the
+> other times. I have checked the same source tarball sent to CRAN on
+> R-Winbuilder since it was rejected by CRAN and the NOTE has not appeared
+> again. For what it is worth I have not seen this NOTE on any of my local
+> checks or checks with GitHub actions. Also, for what it is worth, the
+> apparent offending function has not been modified in this or many previous
+> versions of my package.
+> 
+> This feels like a false positive, or that I hit the CRAN windows server at
+> a "bad time", but that seems odd as well. Any thoughts on how I should
+> proceed, or troubleshoot this? Thanks.
+> 
+> p.s., Here is the CRAN result with the note
+> <https://win-builder.r-project.org/incoming_pretest/FSA_0.10.2_20261126_180000/Windows/00check.log>.
+> Here is my latest R-WinBuilder result
+> <https://win-builder.r-project.org/5Q47Ss0Y1I2P/00check.log> without any
+> notes.
+> 
+> 	[[alternative HTML version deleted]]
+> 
+> ______________________________________________
+> R-package-devel at r-project.org mailing list
+> https://stat.ethz.ch/mailman/listinfo/r-package-devel
+
+
