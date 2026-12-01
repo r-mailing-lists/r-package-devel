@@ -398,6 +398,86 @@
       "thread_depth": 1,
       "month": "2026-11",
       "source_url": "https://stat.ethz.ch/pipermail/r-package-devel/2026q4/012616.html"
+    },
+    {
+      "id": "msg-fdc8e2940ace",
+      "message_id": "<CAKKtRk9ubxFrrfXQRR_JJGTsidMTD9M5NhBdsOeVn9fxqiC9bA@mail.gmail.com>",
+      "from_name": "Derek Ogle",
+      "from_email_hash": "2875f308310e66122f861cb03c09ffb093da76b611e1369717b9c0d83f87b7ec",
+      "date": "2026-11-30T14:06:08Z",
+      "subject": "[R-pkg-devel] Inconsistent long-running example",
+      "subject_clean": "[R-pkg-devel] Inconsistent long-running example",
+      "in_reply_to": "<b3b38ab8-346f-497c-a28a-d780b8e69f28@gmail.com>",
+      "references": [
+        "<CAKKtRk__DE=s3ydNwQqLfyNsCRp-Lm6zvdHmDP1Jq_2o-zJL2Q@mail.gmail.com>",
+        "<b3b38ab8-346f-497c-a28a-d780b8e69f28@gmail.com>"
+      ],
+      "body_plain": "All,\n\nWithout any further intervention from me (or notification from CRAN), the\npackage was passed onto CRAN fairly soon after my initial message. The new\nversion is now almost completely built on CRAN without incident. Thank you\nfor the two replies, and thanks to the CRAN folks that must have moved my\npackage forward.\n\nOn Mon, Nov 30, 2026 at 3:20?AM Serguei Sokol <serguei.sokol at gmail.com>\nwrote:\n\n> Hi Derek,\n>\n> Even winbuild reports 21 s for your examples which is beyond allowed 10\n> s. What is usually advised in this situation is that you drastically\n> downsize your examples to run on tiny cases to show just how to use, not\n> how well it runs on real problems.\n>\n> Best,\n> Serguei.\n>\n> Le 26/11/2026 ? 23:55, Derek Ogle a ?crit :\n> > I submitted a new version of my FSA package to CRAN earlier today. It was\n> > rejected on pre-check with examples that exceeded 10s (apparently due to\n> > examples for one function) on Windows. Earlier in the day I had checked\n> the\n> > package (prior to submitting to CRAN) on R-Winbuilder a handful of times.\n> > The same NOTE about examples exceeding 10s appeared only once, but not\n> the\n> > other times. I have checked the same source tarball sent to CRAN on\n> > R-Winbuilder since it was rejected by CRAN and the NOTE has not appeared\n> > again. For what it is worth I have not seen this NOTE on any of my local\n> > checks or checks with GitHub actions. Also, for what it is worth, the\n> > apparent offending function has not been modified in this or many\n> previous\n> > versions of my package.\n> >\n> > This feels like a false positive, or that I hit the CRAN windows server\n> at\n> > a \"bad time\", but that seems odd as well. Any thoughts on how I should\n> > proceed, or troubleshoot this? Thanks.\n> >\n> > p.s., Here is the CRAN result with the note\n> > <\n> https://win-builder.r-project.org/incoming_pretest/FSA_0.10.2_20261126_180000/Windows/00check.log\n> >.\n> > Here is my latest R-WinBuilder result\n> > <https://win-builder.r-project.org/5Q47Ss0Y1I2P/00check.log> without any\n> > notes.\n> >\n> >       [[alternative HTML version deleted]]\n> >\n> > ______________________________________________\n> > R-package-devel at r-project.org mailing list\n> > https://stat.ethz.ch/mailman/listinfo/r-package-devel\n>\n>\n\n\t[[alternative HTML version deleted]]",
+      "body_snippet": "All,\n\nWithout any further intervention from me (or notification from CRAN), the\npackage was passed onto CRAN fairly soon after my initial message. The new\nversion is now almost completely built on CRA",
+      "thread_id": "thread-73dcc59883d9",
+      "thread_depth": 2,
+      "month": "2026-11",
+      "source_url": "https://stat.ethz.ch/pipermail/r-package-devel/2026q4/012617.html"
+    },
+    {
+      "id": "msg-3771eccbf4bc",
+      "message_id": "<CADtpigbt1x3jQpxRyu=81T8eDo4=b7h++RueJ9Gtc1KCUMP65g@mail.gmail.com>",
+      "from_name": "Carl Schwarz",
+      "from_email_hash": "f40cf2b8fac5269904c84548193d46e32fc1aa31c458349608e8c47156fca065",
+      "date": "2026-11-30T15:23:38Z",
+      "subject": "[R-pkg-devel]  Which rhub \"container\" should be used to replicate an error on Debian machine? (Ivan Krylov)",
+      "subject_clean": "[R-pkg-devel]  Which rhub \"container\" should be used to replicate an error on Debian machine? (Ivan Krylov)",
+      "in_reply_to": null,
+      "references": [],
+      "body_plain": "Thank Ivan... Updating my Pandoc on my local machine enabled me to\nreproduce the error on my local Mac and so I can now check to see if\nI've resolved the issue.\n\nTurns out that Pandoc does not get automatically updated. Quarto uses\nits own local version of Pandoc which is different from the version\nused by R checks etc and that gets updated when you update Quarto.\n\nI updated my \"non-Quarto -Pandoc\" from Pandoc 2.5 to 3.14 which then\ntriggered the error message when checking the package using\nRstudio->Build->Check package.\n\nThanks.\nCarl Schwarz",
+      "body_snippet": "Thank Ivan... Updating my Pandoc on my local machine enabled me to\nreproduce the error on my local Mac and so I can now check to see if\nI've resolved the issue.\n\nTurns out that Pandoc does not get aut",
+      "thread_id": "thread-3771eccbf4bc",
+      "thread_depth": 0,
+      "month": "2026-11",
+      "source_url": "https://stat.ethz.ch/pipermail/r-package-devel/2026q4/012618.html"
+    },
+    {
+      "id": "msg-1b219bc3f25b",
+      "message_id": "<CAMigB8HBuHrua7J_a3nCvEKZmg7S5Buc4ZcTNi_jWk5DWTV7pA@mail.gmail.com>",
+      "from_name": "Trevor Davis",
+      "from_email_hash": "4eacf9500c3240ea7be4e833fc1e0715ed487ddb9af945be70e46c8d935b1317",
+      "date": "2026-11-30T18:13:33Z",
+      "subject": "[R-pkg-devel] evaluating test coverage?",
+      "subject_clean": "[R-pkg-devel] evaluating test coverage?",
+      "in_reply_to": "<27404.47368.145415.548880@paul.eddelbuettel.com>",
+      "references": [
+        "<af03c869-70ad-4126-ad5b-17bf949d0b58@effectivedefense.org>",
+        "<BC7E886F-7420-4565-8205-41E32F79F39C@noaa.gov>",
+        "<27404.47368.145415.548880@paul.eddelbuettel.com>"
+      ],
+      "body_plain": "Dirk correctly writes:\n\n> I went through this for some of my repos a few months ago and it is a bit of\n> a pain in the rear as you need to do at least these steps:\n>\n > - go to codecov.io and request an API token\n > - register the token correctly at the github site\n > - log into codecov and _explicitly_ reactive coverage\n > - possible more I forget now\n>\n\nIf you have the `gh` CLI utility installed you can tell if you have\nregistered a codecov token for a given repository as a GitHub repo\n\"secret\" with `gh secret list` or in R with {ghcli} with\n`ghcli::gh_secret_list()` and making sure there is a `CODECOV_TOKEN`\nin there.\n\nIn your GitHub Actions test coverage configuration file it needs to\nset up an environmental variable with your codecov token so covr knows\nwhat your token is---my own files have an `env` block like:\n\n```yml\n    env:\n      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}\n      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}\n      NOT_CRAN: true\n```\n\nTrevor\n\n\nOn Sun, Nov 29, 2026 at 3:54?PM Dirk Eddelbuettel <edd at debian.org> wrote:\n>\n>\n> On 29 November 2026 at 15:24, Roy Mendelssohn - NOAA Federal via R-package-devel wrote:\n> | I am not an expert on this,  but my reading is you need a Github token for that to work,  the simplest way I know of setting the token is:\n> |\n> | usethis::create_github_token()\n>\n> Almost but not quite. You need a token __for the coverage service__ that is\n> requested, here codecov. The error message is plain:\n>\n> | > ? Codecov replied:\n> | > {\"message\":\"Token required - not valid tokenless upload\"}\n>\n> You can request a codecov token at\n>\n>    https://app.codecov.io/account/github/${YOURNAMEHERE}/org-upload-token\n>\n> replacing ${YOURNAMEHERE} with your actual (github) account name.\n>\n> I went through this for some of my repos a few months ago and it is a bit of\n> a pain in the rear as you need to do at least these steps:\n>\n>   - go to codecov.io and request an API token\n>   - register the token correctly at the github site\n>   - log into codecov and _explicitly_ reactive coverage\n>   - possible more I forget now\n>\n> and if you do all that then things still work and you get updated coverage\n> (see eg repos for Rcpp and RcppArmadillo).\n>\n> In short, codecov.io makes it reasonably clear that they are a commercial\n> service so you have to out of your way to request the free coverage analysis\n> for an open source repo. At https://app.codecov.io/github/${YOURNAMEHERE} you\n> can see which repos are active and which once where but may now be dormant\n> given that codecov.io switched at some points years ago to requiring tokens.\n>\n> Dirk\n>\n> --\n> dirk.eddelbuettel.com | @eddelbuettel | edd at debian.org\n>\n> ______________________________________________\n> R-package-devel at r-project.org mailing list\n> https://stat.ethz.ch/mailman/listinfo/r-package-devel",
+      "body_snippet": "Dirk correctly writes:\n\n> I went through this for some of my repos a few months ago and it is a bit of\n> a pain in the rear as you need to do at least these steps:\n>\n > - go to codecov.io and request ",
+      "thread_id": "thread-33b9ae4f6c40",
+      "thread_depth": 3,
+      "month": "2026-11",
+      "source_url": "https://stat.ethz.ch/pipermail/r-package-devel/2026q4/012620.html"
+    },
+    {
+      "id": "msg-bf7fbd540237",
+      "message_id": "<27405.53794.471806.496517@paul.eddelbuettel.com>",
+      "from_name": "Dirk Eddelbuettel",
+      "from_email_hash": "26604783910298c073ad132e77cb72b30037ddd7369ecad11e5fe08281600547",
+      "date": "2026-11-30T19:44:34Z",
+      "subject": "[R-pkg-devel] evaluating test coverage?",
+      "subject_clean": "[R-pkg-devel] evaluating test coverage?",
+      "in_reply_to": "<CAMigB8HBuHrua7J_a3nCvEKZmg7S5Buc4ZcTNi_jWk5DWTV7pA@mail.gmail.com>",
+      "references": [
+        "<af03c869-70ad-4126-ad5b-17bf949d0b58@effectivedefense.org>",
+        "<BC7E886F-7420-4565-8205-41E32F79F39C@noaa.gov>",
+        "<27404.47368.145415.548880@paul.eddelbuettel.com>",
+        "<CAMigB8HBuHrua7J_a3nCvEKZmg7S5Buc4ZcTNi_jWk5DWTV7pA@mail.gmail.com>"
+      ],
+      "body_plain": "On 30 November 2026 at 10:13, Trevor Davis wrote:\n| In your GitHub Actions test coverage configuration file it needs to\n| set up an environmental variable with your codecov token so covr knows\n| what your token is---my own files have an `env` block like:\n| \n| ```yml\n|     env:\n|       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}\n|       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}\n|       NOT_CRAN: true\n| ```\n\nThanks for adding that, Travis. In my ci.yaml files (based on r-ci) I also\nensure the token, stored as a repository secret for actions, is passed on so\nthat the `covr` package can pick it up and pass to the codecov.io service:\n\n```yaml\n      - name: Coverage\n        if: ${{ matrix.os == 'ubuntu-latest' }}\n        env:\n          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}\n        run: ./run.sh coverage\n```\n\nDirk\n\n-- \ndirk.eddelbuettel.com | @eddelbuettel | edd at debian.org",
+      "body_snippet": "On 30 November 2026 at 10:13, Trevor Davis wrote:\n| In your GitHub Actions test coverage configuration file it needs to\n| set up an environmental variable with your codecov token so covr knows\n| what ",
+      "thread_id": "thread-33b9ae4f6c40",
+      "thread_depth": 4,
+      "month": "2026-11",
+      "source_url": "https://stat.ethz.ch/pipermail/r-package-devel/2026q4/012619.html"
     }
   ],
   "threads": [
@@ -452,13 +532,13 @@
     {
       "id": "thread-73dcc59883d9",
       "subject": "[R-pkg-devel] Inconsistent long-running example",
-      "message_count": 2,
+      "message_count": 3,
       "participants": [
         "Derek Ogle",
         "Serguei Sokol"
       ],
       "started": "2026-11-26T22:55:38Z",
-      "last_reply": "2026-11-30T09:20:05Z",
+      "last_reply": "2026-11-30T14:06:08Z",
       "root_message_id": "msg-73dcc59883d9"
     },
     {
@@ -476,15 +556,27 @@
     {
       "id": "thread-33b9ae4f6c40",
       "subject": "[R-pkg-devel] evaluating test coverage?",
-      "message_count": 7,
+      "message_count": 9,
       "participants": [
         "Dirk Eddelbuettel",
         "Roy Mendelssohn - NOAA Federal",
-        "Spencer Graves"
+        "Spencer Graves",
+        "Trevor Davis"
       ],
       "started": "2026-11-29T23:13:49Z",
-      "last_reply": "2026-11-29T23:48:28Z",
+      "last_reply": "2026-11-30T19:44:34Z",
       "root_message_id": "msg-33b9ae4f6c40"
+    },
+    {
+      "id": "thread-3771eccbf4bc",
+      "subject": "[R-pkg-devel]  Which rhub \"container\" should be used to replicate an error on Debian machine? (Ivan Krylov)",
+      "message_count": 1,
+      "participants": [
+        "Carl Schwarz"
+      ],
+      "started": "2026-11-30T15:23:38Z",
+      "last_reply": "2026-11-30T15:23:38Z",
+      "root_message_id": "msg-3771eccbf4bc"
     }
   ]
 }

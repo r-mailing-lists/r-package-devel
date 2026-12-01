@@ -2832,3 +2832,227 @@ Le 26/11/2026 ? 23:55, Derek Ogle a ?crit?:
 > https://stat.ethz.ch/mailman/listinfo/r-package-devel
 
 
+From derekog|e51 @end|ng |rom gm@||@com  Mon Nov 30 15:06:08 2026
+From: derekog|e51 @end|ng |rom gm@||@com (Derek Ogle)
+Date: Mon, 30 Nov 2026 08:06:08 -0600
+Subject: [R-pkg-devel] Inconsistent long-running example
+In-Reply-To: <b3b38ab8-346f-497c-a28a-d780b8e69f28@gmail.com>
+References: <CAKKtRk__DE=s3ydNwQqLfyNsCRp-Lm6zvdHmDP1Jq_2o-zJL2Q@mail.gmail.com>
+ <b3b38ab8-346f-497c-a28a-d780b8e69f28@gmail.com>
+Message-ID: <CAKKtRk9ubxFrrfXQRR_JJGTsidMTD9M5NhBdsOeVn9fxqiC9bA@mail.gmail.com>
+
+All,
+
+Without any further intervention from me (or notification from CRAN), the
+package was passed onto CRAN fairly soon after my initial message. The new
+version is now almost completely built on CRAN without incident. Thank you
+for the two replies, and thanks to the CRAN folks that must have moved my
+package forward.
+
+On Mon, Nov 30, 2026 at 3:20?AM Serguei Sokol <serguei.sokol at gmail.com>
+wrote:
+
+> Hi Derek,
+>
+> Even winbuild reports 21 s for your examples which is beyond allowed 10
+> s. What is usually advised in this situation is that you drastically
+> downsize your examples to run on tiny cases to show just how to use, not
+> how well it runs on real problems.
+>
+> Best,
+> Serguei.
+>
+> Le 26/11/2026 ? 23:55, Derek Ogle a ?crit :
+> > I submitted a new version of my FSA package to CRAN earlier today. It was
+> > rejected on pre-check with examples that exceeded 10s (apparently due to
+> > examples for one function) on Windows. Earlier in the day I had checked
+> the
+> > package (prior to submitting to CRAN) on R-Winbuilder a handful of times.
+> > The same NOTE about examples exceeding 10s appeared only once, but not
+> the
+> > other times. I have checked the same source tarball sent to CRAN on
+> > R-Winbuilder since it was rejected by CRAN and the NOTE has not appeared
+> > again. For what it is worth I have not seen this NOTE on any of my local
+> > checks or checks with GitHub actions. Also, for what it is worth, the
+> > apparent offending function has not been modified in this or many
+> previous
+> > versions of my package.
+> >
+> > This feels like a false positive, or that I hit the CRAN windows server
+> at
+> > a "bad time", but that seems odd as well. Any thoughts on how I should
+> > proceed, or troubleshoot this? Thanks.
+> >
+> > p.s., Here is the CRAN result with the note
+> > <
+> https://win-builder.r-project.org/incoming_pretest/FSA_0.10.2_20261126_180000/Windows/00check.log
+> >.
+> > Here is my latest R-WinBuilder result
+> > <https://win-builder.r-project.org/5Q47Ss0Y1I2P/00check.log> without any
+> > notes.
+> >
+> >       [[alternative HTML version deleted]]
+> >
+> > ______________________________________________
+> > R-package-devel at r-project.org mailing list
+> > https://stat.ethz.ch/mailman/listinfo/r-package-devel
+>
+>
+
+	[[alternative HTML version deleted]]
+
+
+From c@chw@rz@t@t@|uc@ @end|ng |rom gm@||@com  Mon Nov 30 16:23:38 2026
+From: c@chw@rz@t@t@|uc@ @end|ng |rom gm@||@com (Carl Schwarz)
+Date: Mon, 30 Nov 2026 08:23:38 -0700
+Subject: [R-pkg-devel] 
+ Which rhub "container" should be used to replicate an
+ error on Debian machine? (Ivan Krylov)
+Message-ID: <CADtpigbt1x3jQpxRyu=81T8eDo4=b7h++RueJ9Gtc1KCUMP65g@mail.gmail.com>
+
+Thank Ivan... Updating my Pandoc on my local machine enabled me to
+reproduce the error on my local Mac and so I can now check to see if
+I've resolved the issue.
+
+Turns out that Pandoc does not get automatically updated. Quarto uses
+its own local version of Pandoc which is different from the version
+used by R checks etc and that gets updated when you update Quarto.
+
+I updated my "non-Quarto -Pandoc" from Pandoc 2.5 to 3.14 which then
+triggered the error message when checking the package using
+Rstudio->Build->Check package.
+
+Thanks.
+Carl Schwarz
+
+
+From edd @end|ng |rom deb|@n@org  Mon Nov 30 20:44:34 2026
+From: edd @end|ng |rom deb|@n@org (Dirk Eddelbuettel)
+Date: Mon, 30 Nov 2026 13:44:34 -0600
+Subject: [R-pkg-devel] evaluating test coverage?
+In-Reply-To: <CAMigB8HBuHrua7J_a3nCvEKZmg7S5Buc4ZcTNi_jWk5DWTV7pA@mail.gmail.com>
+References: <af03c869-70ad-4126-ad5b-17bf949d0b58@effectivedefense.org>
+ <BC7E886F-7420-4565-8205-41E32F79F39C@noaa.gov>
+ <27404.47368.145415.548880@paul.eddelbuettel.com>
+ <CAMigB8HBuHrua7J_a3nCvEKZmg7S5Buc4ZcTNi_jWk5DWTV7pA@mail.gmail.com>
+Message-ID: <27405.53794.471806.496517@paul.eddelbuettel.com>
+
+
+On 30 November 2026 at 10:13, Trevor Davis wrote:
+| In your GitHub Actions test coverage configuration file it needs to
+| set up an environmental variable with your codecov token so covr knows
+| what your token is---my own files have an `env` block like:
+| 
+| ```yml
+|     env:
+|       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+|       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+|       NOT_CRAN: true
+| ```
+
+Thanks for adding that, Travis. In my ci.yaml files (based on r-ci) I also
+ensure the token, stored as a repository secret for actions, is passed on so
+that the `covr` package can pick it up and pass to the codecov.io service:
+
+```yaml
+      - name: Coverage
+        if: ${{ matrix.os == 'ubuntu-latest' }}
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: ./run.sh coverage
+```
+
+Dirk
+
+-- 
+dirk.eddelbuettel.com | @eddelbuettel | edd at debian.org
+
+
+From trevor@|@d@v|@ @end|ng |rom gm@||@com  Mon Nov 30 19:13:33 2026
+From: trevor@|@d@v|@ @end|ng |rom gm@||@com (Trevor Davis)
+Date: Mon, 30 Nov 2026 10:13:33 -0800
+Subject: [R-pkg-devel] evaluating test coverage?
+In-Reply-To: <27404.47368.145415.548880@paul.eddelbuettel.com>
+References: <af03c869-70ad-4126-ad5b-17bf949d0b58@effectivedefense.org>
+ <BC7E886F-7420-4565-8205-41E32F79F39C@noaa.gov>
+ <27404.47368.145415.548880@paul.eddelbuettel.com>
+Message-ID: <CAMigB8HBuHrua7J_a3nCvEKZmg7S5Buc4ZcTNi_jWk5DWTV7pA@mail.gmail.com>
+
+Dirk correctly writes:
+
+> I went through this for some of my repos a few months ago and it is a bit of
+> a pain in the rear as you need to do at least these steps:
+>
+ > - go to codecov.io and request an API token
+ > - register the token correctly at the github site
+ > - log into codecov and _explicitly_ reactive coverage
+ > - possible more I forget now
+>
+
+If you have the `gh` CLI utility installed you can tell if you have
+registered a codecov token for a given repository as a GitHub repo
+"secret" with `gh secret list` or in R with {ghcli} with
+`ghcli::gh_secret_list()` and making sure there is a `CODECOV_TOKEN`
+in there.
+
+In your GitHub Actions test coverage configuration file it needs to
+set up an environmental variable with your codecov token so covr knows
+what your token is---my own files have an `env` block like:
+
+```yml
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      NOT_CRAN: true
+```
+
+Trevor
+
+
+On Sun, Nov 29, 2026 at 3:54?PM Dirk Eddelbuettel <edd at debian.org> wrote:
+>
+>
+> On 29 November 2026 at 15:24, Roy Mendelssohn - NOAA Federal via R-package-devel wrote:
+> | I am not an expert on this,  but my reading is you need a Github token for that to work,  the simplest way I know of setting the token is:
+> |
+> | usethis::create_github_token()
+>
+> Almost but not quite. You need a token __for the coverage service__ that is
+> requested, here codecov. The error message is plain:
+>
+> | > ? Codecov replied:
+> | > {"message":"Token required - not valid tokenless upload"}
+>
+> You can request a codecov token at
+>
+>    https://app.codecov.io/account/github/${YOURNAMEHERE}/org-upload-token
+>
+> replacing ${YOURNAMEHERE} with your actual (github) account name.
+>
+> I went through this for some of my repos a few months ago and it is a bit of
+> a pain in the rear as you need to do at least these steps:
+>
+>   - go to codecov.io and request an API token
+>   - register the token correctly at the github site
+>   - log into codecov and _explicitly_ reactive coverage
+>   - possible more I forget now
+>
+> and if you do all that then things still work and you get updated coverage
+> (see eg repos for Rcpp and RcppArmadillo).
+>
+> In short, codecov.io makes it reasonably clear that they are a commercial
+> service so you have to out of your way to request the free coverage analysis
+> for an open source repo. At https://app.codecov.io/github/${YOURNAMEHERE} you
+> can see which repos are active and which once where but may now be dormant
+> given that codecov.io switched at some points years ago to requiring tokens.
+>
+> Dirk
+>
+> --
+> dirk.eddelbuettel.com | @eddelbuettel | edd at debian.org
+>
+> ______________________________________________
+> R-package-devel at r-project.org mailing list
+> https://stat.ethz.ch/mailman/listinfo/r-package-devel
+
+
