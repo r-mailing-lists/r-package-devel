@@ -1,0 +1,111 @@
+{
+  "list": "r-package-devel",
+  "description": "",
+  "month": "2026-12",
+  "messages": [
+    {
+      "id": "msg-c5834fe771d1",
+      "message_id": "<27410.47358.478858.257566@paul.eddelbuettel.com>",
+      "from_name": "Dirk Eddelbuettel",
+      "from_email_hash": "26604783910298c073ad132e77cb72b30037ddd7369ecad11e5fe08281600547",
+      "date": "2026-12-04T12:58:38Z",
+      "subject": "[R-pkg-devel] evaluating test coverage?",
+      "subject_clean": "[R-pkg-devel] evaluating test coverage?",
+      "in_reply_to": "<27405.53794.471806.496517@paul.eddelbuettel.com>",
+      "references": [
+        "<af03c869-70ad-4126-ad5b-17bf949d0b58@effectivedefense.org>",
+        "<BC7E886F-7420-4565-8205-41E32F79F39C@noaa.gov>",
+        "<27404.47368.145415.548880@paul.eddelbuettel.com>",
+        "<CAMigB8HBuHrua7J_a3nCvEKZmg7S5Buc4ZcTNi_jWk5DWTV7pA@mail.gmail.com>",
+        "<27405.53794.471806.496517@paul.eddelbuettel.com>"
+      ],
+      "body_plain": "To round this thread out, I just enabled coverage at a repo I did not have\ncoverage on before.\n\nIn short, one must\n - go to https://app.codecov.io/gh/GITHUB_ACCOUNT, select the repo\n   (and possibly 'sync' first to see it) and hit 'configure', then one\n - go to https://app.codecov.io/gh/GITHUB_ACCOUNT/GITHUB_REPO/new\n   - use the defaults are good and sufficient for GitHub but \n   - note 'step 2' about repository token and where to put it at GitHub\n - must activate in the github action yaml; package covr does most of the work\n - likely use covr as sufficient\n   - usethis and alike have a stanza to set this up, maybe see covr docs\n   - in my case the stub in the ci.yaml from my r-ci [1] works as well\n - run an action at GitHub to completion and check the log for\n   - 'Coverage uploaded to Codecov: \\\n      https://app.codecov.io/github/GITHUB_ACCOUNT/GITHUB_REPO/commit/SHA1'\n\nSo it is a bit of an interplay between github settings and codecov\nsettings. Maybe some setup-helper packages like 'usethis' cover it all, doing\nit by hand is quick too provided one knows where to look. It clearly helps to\nhave done it once before and yes, it is tedious at first.\n\nBut then coverage just runs ...\n\nDirk\n\n[1] https://eddelbuettel.github.io/r-ci/\n \n-- \ndirk.eddelbuettel.com | @eddelbuettel | edd at debian.org",
+      "body_snippet": "To round this thread out, I just enabled coverage at a repo I did not have\ncoverage on before.\n\nIn short, one must\n - go to https://app.codecov.io/gh/GITHUB_ACCOUNT, select the repo\n   (and possibly '",
+      "thread_id": "thread-c5834fe771d1",
+      "thread_depth": 0,
+      "month": "2026-12",
+      "source_url": "https://stat.ethz.ch/pipermail/r-package-devel/2026q4/012621.html"
+    },
+    {
+      "id": "msg-a25e56354990",
+      "message_id": "<C39D97EA-7B6B-4835-83A3-E186F6FF0432@stanford.edu>",
+      "from_name": "Balasubramanian Narasimhan",
+      "from_email_hash": "8ac399d76c818e61c909b0156cca82cebf32dadd634d34e61e47628c6ff29cd0",
+      "date": "2026-12-04T15:37:23Z",
+      "subject": "[R-pkg-devel] CRAN Windows binaries not being published since 2026-11-26?",
+      "subject_clean": "[R-pkg-devel] CRAN Windows binaries not being published since 2026-11-26?",
+      "in_reply_to": null,
+      "references": [],
+      "body_plain": "It seems no Windows binary has been published for any package since 26 November for R-release, 28 November for R-oldrel and 29 November for R-devel.\n\n  ???????????????????????????????????????????????????????????????????????????????????????????????????????????????????\n  ?       R version        ?            Index URL (master cran.r-project.org)            ?   Last modified (GMT)    ?\n  ???????????????????????????????????????????????????????????????????????????????????????????????????????????????????\n  ? R-release 4.6          ? https://cran.r-project.org/bin/windows/contrib/4.6/PACKAGES ? Thu 26 Nov 2026 01:47:59 ?\n  ???????????????????????????????????????????????????????????????????????????????????????????????????????????????????\n  ? R-oldrel 4.5           ? https://cran.r-project.org/bin/windows/contrib/4.5/PACKAGES ? Sat 28 Nov 2026 01:46:49 ?\n  ???????????????????????????????????????????????????????????????????????????????????????????????????????????????????\n  ? R-devel 4.7            ? https://cran.r-project.org/bin/windows/contrib/4.7/PACKAGES ? Sun 29 Nov 2026 01:56:24 ?\n  ???????????????????????????????????????????????????????????????????????????????????????????????????????????????????\n  ? Source, for comparison ? https://cran.r-project.org/src/contrib/PACKAGES             ? Fri 4 Dec 2026 15:31:27  ?\n  ???????????????????????????????????????????????????????????????????????????????????????????????????????????????????\n\n-Naras\n\n\n\t[[alternative HTML version deleted]]",
+      "body_snippet": "It seems no Windows binary has been published for any package since 26 November for R-release, 28 November for R-oldrel and 29 November for R-devel.\n\n  ????????????????????????????????????????????????",
+      "thread_id": "thread-a25e56354990",
+      "thread_depth": 0,
+      "month": "2026-12",
+      "source_url": "https://stat.ethz.ch/pipermail/r-package-devel/2026q4/012622.html"
+    },
+    {
+      "id": "msg-189dcb0b1581",
+      "message_id": "<41D5F0B6-840A-41AD-A942-EF329A73F5D0@stanford.edu>",
+      "from_name": "Balasubramanian Narasimhan",
+      "from_email_hash": "8ac399d76c818e61c909b0156cca82cebf32dadd634d34e61e47628c6ff29cd0",
+      "date": "2026-12-04T15:43:06Z",
+      "subject": "[R-pkg-devel] CRAN Windows binaries not being published since 2026-11-26?",
+      "subject_clean": "[R-pkg-devel] CRAN Windows binaries not being published since 2026-11-26?",
+      "in_reply_to": "<C39D97EA-7B6B-4835-83A3-E186F6FF0432@stanford.edu>",
+      "references": [
+        "<C39D97EA-7B6B-4835-83A3-E186F6FF0432@stanford.edu>"
+      ],
+      "body_plain": "Oops, apologies for the html crud in the earlier email.  Here is a plain text of last modified dates.\n\nhttps://cran.r-project.org/bin/windows/contrib/4.6/PACKAGES modified Thu 26 Nov 2026 01:47:59 (GMT)\n\nhttps://cran.r-project.org/bin/windows/contrib/4.5/PACKAGES modified Sat 28 Nov 2026 01:46:49 (GMT)\n\nhttps://cran.r-project.org/bin/windows/contrib/4.7/PACKAGES modified Sun 29 Nov 2026 01:56:2 (GMT)\n\nhttps://cran.r-project.org/bin/windows/contrib/4.7/PACKAGES modified Sun 29 Nov 2026 01:56:24 (GMT)\n\n-Naras\n\n\n\n\t[[alternative HTML version deleted]]",
+      "body_snippet": "Oops, apologies for the html crud in the earlier email.  Here is a plain text of last modified dates.\n\nhttps://cran.r-project.org/bin/windows/contrib/4.6/PACKAGES modified Thu 26 Nov 2026 01:47:59 (GM",
+      "thread_id": "thread-a25e56354990",
+      "thread_depth": 1,
+      "month": "2026-12",
+      "source_url": "https://stat.ethz.ch/pipermail/r-package-devel/2026q4/012623.html"
+    },
+    {
+      "id": "msg-e418a2ed8d9b",
+      "message_id": "<6a1aabbd-9c43-45a3-91f4-fd451c77ccf4@statistik.tu-dortmund.de>",
+      "from_name": "Uwe Ligges",
+      "from_email_hash": "6e505c9898fda7dea05531ccd94b4c8e165b3639228a9f6dcc0368da5f09b882",
+      "date": "2026-12-04T16:00:13Z",
+      "subject": "[R-pkg-devel] CRAN Windows binaries not being published since 2026-11-26?",
+      "subject_clean": "[R-pkg-devel] CRAN Windows binaries not being published since 2026-11-26?",
+      "in_reply_to": "<41D5F0B6-840A-41AD-A942-EF329A73F5D0@stanford.edu>",
+      "references": [
+        "<C39D97EA-7B6B-4835-83A3-E186F6FF0432@stanford.edu>",
+        "<41D5F0B6-840A-41AD-A942-EF329A73F5D0@stanford.edu>"
+      ],
+      "body_plain": "Thanks, will fix,\nUwe\n\n\nOn 04.12.2026 16:43, Balasubramanian Narasimhan wrote:\n> Oops, apologies for the html crud in the earlier email.  Here is a plain text of last modified dates.\n> \n> https://cran.r-project.org/bin/windows/contrib/4.6/PACKAGES modified Thu 26 Nov 2026 01:47:59 (GMT)\n> \n> https://cran.r-project.org/bin/windows/contrib/4.5/PACKAGES modified Sat 28 Nov 2026 01:46:49 (GMT)\n> \n> https://cran.r-project.org/bin/windows/contrib/4.7/PACKAGES modified Sun 29 Nov 2026 01:56:2 (GMT)\n> \n> https://cran.r-project.org/bin/windows/contrib/4.7/PACKAGES modified Sun 29 Nov 2026 01:56:24 (GMT)\n> \n> -Naras\n> \n> \n> \n> \t[[alternative HTML version deleted]]\n> \n> ______________________________________________\n> R-package-devel at r-project.org mailing list\n> https://stat.ethz.ch/mailman/listinfo/r-package-devel",
+      "body_snippet": "Thanks, will fix,\nUwe\n\n\nOn 04.12.2026 16:43, Balasubramanian Narasimhan wrote:\n> Oops, apologies for the html crud in the earlier email.  Here is a plain text of last modified dates.\n> \n> https://cran",
+      "thread_id": "thread-a25e56354990",
+      "thread_depth": 2,
+      "month": "2026-12",
+      "source_url": "https://stat.ethz.ch/pipermail/r-package-devel/2026q4/012624.html"
+    }
+  ],
+  "threads": [
+    {
+      "id": "thread-c5834fe771d1",
+      "subject": "[R-pkg-devel] evaluating test coverage?",
+      "message_count": 1,
+      "participants": [
+        "Dirk Eddelbuettel"
+      ],
+      "started": "2026-12-04T12:58:38Z",
+      "last_reply": "2026-12-04T12:58:38Z",
+      "root_message_id": "msg-c5834fe771d1"
+    },
+    {
+      "id": "thread-a25e56354990",
+      "subject": "[R-pkg-devel] CRAN Windows binaries not being published since 2026-11-26?",
+      "message_count": 3,
+      "participants": [
+        "Balasubramanian Narasimhan",
+        "Uwe Ligges"
+      ],
+      "started": "2026-12-04T15:37:23Z",
+      "last_reply": "2026-12-04T16:00:13Z",
+      "root_message_id": "msg-a25e56354990"
+    }
+  ]
+}
