@@ -3190,3 +3190,678 @@ On 04.12.2026 16:43, Balasubramanian Narasimhan wrote:
 > https://stat.ethz.ch/mailman/listinfo/r-package-devel
 
 
+From kev|n@r@coombe@ @end|ng |rom gm@||@com  Tue Dec  8 21:35:44 2026
+From: kev|n@r@coombe@ @end|ng |rom gm@||@com (Kevin R. Coombes)
+Date: Tue, 8 Dec 2026 15:35:44 -0500
+Subject: [R-pkg-devel] Imports failing when class and constructor function
+ have the same name
+Message-ID: <a43eb824-9db2-4e94-95c3-7c932f77f7cf@gmail.com>
+
+Hello,
+
+A package that I have had on CRAN for some time has started failing in 
+the newest version of R (4.6.2) and of BioConductor (3.24).
+
+The package is called SVAlignR. (Source is available at 
+gitlab.com/krcoombes/clonefinderpkg, in the subfolder "pkg/SVAlignR").? 
+The package uses a function, "AAStringSet" from the "Biostrings" package 
+(version 2.82.0).
+
+My DESCRIPTION file includes the line
+ ? ?Imports: Biostrings
+and my NAMESPACE file includes the line
+ ? ?importFrom("Biostrings", "AAStringSet")
+
+However, the following line in the code of one of my internal functions
+ ? ?sva? <- try(align(enc, mysub, gapO, gapE), silent = TRUE)
+fails. It returns a "try-error" with the message
+ ? ?could not find function "AAStringSet"
+
+When running the code line-by-line, I get the same error. However, if I 
+explicitly invoke the instruction
+ ? ?library(Biostrings)
+the error goes away, and the function works as expected. However, it is 
+also worth noting that when simply calling
+ ? ?requireNamespace("Biostrings")
+without the call to "library", the error persists. Also, changing the 
+function call internally to my "align" function to use the fully 
+qualified form Biostrings::AAStringSet also does not get rid of the error.
+
+It is probably also worth noting that Biostrings exports both a *class* 
+called "AAStringSet" and a *function*? called "AAStringSet" (which is 
+used to construct objects of the class).
+
+This code worked in several previous version of R and of BioConductor. 
+Does anyone know why it is failing now? And does anyone have a 
+suggestion for how to fix it other than changing "Imports: Biostrings" 
+to "Depends: Biostrings"?
+
+Thanks in advance,
+ ? ? Kevin
+
+
+From murdoch@dunc@n @end|ng |rom gm@||@com  Tue Dec  8 21:52:53 2026
+From: murdoch@dunc@n @end|ng |rom gm@||@com (Duncan Murdoch)
+Date: Tue, 8 Dec 2026 15:52:53 -0500
+Subject: [R-pkg-devel] 
+ Imports failing when class and constructor function
+ have the same name
+In-Reply-To: <a43eb824-9db2-4e94-95c3-7c932f77f7cf@gmail.com>
+References: <a43eb824-9db2-4e94-95c3-7c932f77f7cf@gmail.com>
+Message-ID: <e9e0ba08-1e09-47cb-96be-a3b9698975b4@gmail.com>
+
+On 2026-12-08 3:35 p.m., Kevin R. Coombes wrote:
+> Hello,
+> 
+> A package that I have had on CRAN for some time has started failing in
+> the newest version of R (4.6.2) and of BioConductor (3.24).
+> 
+> The package is called SVAlignR. (Source is available at
+> gitlab.com/krcoombes/clonefinderpkg, in the subfolder "pkg/SVAlignR").
+> The package uses a function, "AAStringSet" from the "Biostrings" package
+> (version 2.82.0).
+> 
+> My DESCRIPTION file includes the line
+>   ? ?Imports: Biostrings
+> and my NAMESPACE file includes the line
+>   ? ?importFrom("Biostrings", "AAStringSet")
+> 
+> However, the following line in the code of one of my internal functions
+>   ? ?sva? <- try(align(enc, mysub, gapO, gapE), silent = TRUE)
+> fails. It returns a "try-error" with the message
+>   ? ?could not find function "AAStringSet"
+> 
+> When running the code line-by-line, I get the same error. However, if I
+> explicitly invoke the instruction
+>   ? ?library(Biostrings)
+> the error goes away, and the function works as expected. However, it is
+> also worth noting that when simply calling
+>   ? ?requireNamespace("Biostrings")
+> without the call to "library", the error persists. Also, changing the
+> function call internally to my "align" function to use the fully
+> qualified form Biostrings::AAStringSet also does not get rid of the error.
+> 
+> It is probably also worth noting that Biostrings exports both a *class*
+> called "AAStringSet" and a *function*? called "AAStringSet" (which is
+> used to construct objects of the class).
+> 
+> This code worked in several previous version of R and of BioConductor.
+> Does anyone know why it is failing now? And does anyone have a
+> suggestion for how to fix it other than changing "Imports: Biostrings"
+> to "Depends: Biostrings"?
+> 
+If in a clean R session you run Biostrings::AAStringSet (in order to 
+print the object), do you see a function?  I see
+
+  function (x = character(), start = NA, end = NA, width = NA,
+     use.names = TRUE)
+  XStringSet("AA", x, start = start, end = end, width = width,
+     use.names = use.names)
+  <bytecode: 0x41b9943c8>
+  <environment: namespace:Biostrings>
+
+Do you see the same thing if you add a line
+
+   print(Biostrings::AAStringSet)
+
+to your function to run before it fails?
+
+Duncan Murdoch
+
+
+From m|ch@e|ch|r|co4 @end|ng |rom gm@||@com  Tue Dec  8 23:08:01 2026
+From: m|ch@e|ch|r|co4 @end|ng |rom gm@||@com (Michael Chirico)
+Date: Tue, 8 Dec 2026 14:08:01 -0800
+Subject: [R-pkg-devel] 
+ Imports failing when class and constructor function
+ have the same name
+In-Reply-To: <e9e0ba08-1e09-47cb-96be-a3b9698975b4@gmail.com>
+References: <a43eb824-9db2-4e94-95c3-7c932f77f7cf@gmail.com>
+ <e9e0ba08-1e09-47cb-96be-a3b9698975b4@gmail.com>
+Message-ID: <CAPRVBcy-Ki=LAif7RY9bq3gQTKOx7QgRgQn8xKX7EJpT7D2Fmw@mail.gmail.com>
+
+Could you elaborate on how you're producing the error you're seeing?
+
+I installed but couldn't reproduce it, neither through R CMD check nor
+through a test example:
+
+library(SVAlignR)
+alignCluster(c(s1 = "a-b-c", s2 = "a-c"))
+
+(the only caveat is this was on r-devel 4.7.0, so I couldn't easily install
+the Bioconductor package {msa} without re-installing 100s of packages)
+
+Mike C
+
+On Tue, Dec 8, 2026 at 12:53?PM Duncan Murdoch <murdoch.duncan at gmail.com>
+wrote:
+
+> On 2026-12-08 3:35 p.m., Kevin R. Coombes wrote:
+> > Hello,
+> >
+> > A package that I have had on CRAN for some time has started failing in
+> > the newest version of R (4.6.2) and of BioConductor (3.24).
+> >
+> > The package is called SVAlignR. (Source is available at
+> > gitlab.com/krcoombes/clonefinderpkg, in the subfolder "pkg/SVAlignR").
+> > The package uses a function, "AAStringSet" from the "Biostrings" package
+> > (version 2.82.0).
+> >
+> > My DESCRIPTION file includes the line
+> >      Imports: Biostrings
+> > and my NAMESPACE file includes the line
+> >      importFrom("Biostrings", "AAStringSet")
+> >
+> > However, the following line in the code of one of my internal functions
+> >      sva  <- try(align(enc, mysub, gapO, gapE), silent = TRUE)
+> > fails. It returns a "try-error" with the message
+> >      could not find function "AAStringSet"
+> >
+> > When running the code line-by-line, I get the same error. However, if I
+> > explicitly invoke the instruction
+> >      library(Biostrings)
+> > the error goes away, and the function works as expected. However, it is
+> > also worth noting that when simply calling
+> >      requireNamespace("Biostrings")
+> > without the call to "library", the error persists. Also, changing the
+> > function call internally to my "align" function to use the fully
+> > qualified form Biostrings::AAStringSet also does not get rid of the
+> error.
+> >
+> > It is probably also worth noting that Biostrings exports both a *class*
+> > called "AAStringSet" and a *function*  called "AAStringSet" (which is
+> > used to construct objects of the class).
+> >
+> > This code worked in several previous version of R and of BioConductor.
+> > Does anyone know why it is failing now? And does anyone have a
+> > suggestion for how to fix it other than changing "Imports: Biostrings"
+> > to "Depends: Biostrings"?
+> >
+> If in a clean R session you run Biostrings::AAStringSet (in order to
+> print the object), do you see a function?  I see
+>
+>   function (x = character(), start = NA, end = NA, width = NA,
+>      use.names = TRUE)
+>   XStringSet("AA", x, start = start, end = end, width = width,
+>      use.names = use.names)
+>   <bytecode: 0x41b9943c8>
+>   <environment: namespace:Biostrings>
+>
+> Do you see the same thing if you add a line
+>
+>    print(Biostrings::AAStringSet)
+>
+> to your function to run before it fails?
+>
+> Duncan Murdoch
+>
+> ______________________________________________
+> R-package-devel at r-project.org mailing list
+> https://stat.ethz.ch/mailman/listinfo/r-package-devel
+>
+
+	[[alternative HTML version deleted]]
+
+
+From kev|n@r@coombe@ @end|ng |rom gm@||@com  Tue Dec  8 23:43:49 2026
+From: kev|n@r@coombe@ @end|ng |rom gm@||@com (Kevin R. Coombes)
+Date: Tue, 8 Dec 2026 17:43:49 -0500
+Subject: [R-pkg-devel] 
+ Imports failing when class and constructor function
+ have the same name
+In-Reply-To: <CAPRVBcy-Ki=LAif7RY9bq3gQTKOx7QgRgQn8xKX7EJpT7D2Fmw@mail.gmail.com>
+References: <a43eb824-9db2-4e94-95c3-7c932f77f7cf@gmail.com>
+ <e9e0ba08-1e09-47cb-96be-a3b9698975b4@gmail.com>
+ <CAPRVBcy-Ki=LAif7RY9bq3gQTKOx7QgRgQn8xKX7EJpT7D2Fmw@mail.gmail.com>
+Message-ID: <29f5bf8f-cbe6-4eaa-84e1-b7f55a78bdc8@gmail.com>
+
+The error occurs in the example section of the man page for 
+"alignClusters" and "AlignedClusterClass".
+
+On 12/8/2026 5:08 PM, Michael Chirico wrote:
+> Could you elaborate on how you're producing the error you're seeing?
+>
+> I installed but couldn't reproduce it, neither through R CMD check nor 
+> through a test example:
+>
+> library(SVAlignR)
+> alignCluster(c(s1 = "a-b-c", s2 = "a-c"))
+>
+> (the only caveat is this was on r-devel 4.7.0, so I couldn't easily 
+> install the Bioconductor package {msa} without re-installing 100s of 
+> packages)
+>
+> Mike C
+>
+> On Tue, Dec 8, 2026 at 12:53?PM Duncan Murdoch 
+> <murdoch.duncan at gmail.com> wrote:
+>
+>     On 2026-12-08 3:35 p.m., Kevin R. Coombes wrote:
+>     > Hello,
+>     >
+>     > A package that I have had on CRAN for some time has started
+>     failing in
+>     > the newest version of R (4.6.2) and of BioConductor (3.24).
+>     >
+>     > The package is called SVAlignR. (Source is available at
+>     > gitlab.com/krcoombes/clonefinderpkg
+>     <http://gitlab.com/krcoombes/clonefinderpkg>, in the subfolder
+>     "pkg/SVAlignR").
+>     > The package uses a function, "AAStringSet" from the "Biostrings"
+>     package
+>     > (version 2.82.0).
+>     >
+>     > My DESCRIPTION file includes the line
+>     >? ?? ?Imports: Biostrings
+>     > and my NAMESPACE file includes the line
+>     >? ?? ?importFrom("Biostrings", "AAStringSet")
+>     >
+>     > However, the following line in the code of one of my internal
+>     functions
+>     >? ?? ?sva? <- try(align(enc, mysub, gapO, gapE), silent = TRUE)
+>     > fails. It returns a "try-error" with the message
+>     >? ?? ?could not find function "AAStringSet"
+>     >
+>     > When running the code line-by-line, I get the same error.
+>     However, if I
+>     > explicitly invoke the instruction
+>     >? ?? ?library(Biostrings)
+>     > the error goes away, and the function works as expected.
+>     However, it is
+>     > also worth noting that when simply calling
+>     >? ?? ?requireNamespace("Biostrings")
+>     > without the call to "library", the error persists. Also,
+>     changing the
+>     > function call internally to my "align" function to use the fully
+>     > qualified form Biostrings::AAStringSet also does not get rid of
+>     the error.
+>     >
+>     > It is probably also worth noting that Biostrings exports both a
+>     *class*
+>     > called "AAStringSet" and a *function*? called "AAStringSet"
+>     (which is
+>     > used to construct objects of the class).
+>     >
+>     > This code worked in several previous version of R and of
+>     BioConductor.
+>     > Does anyone know why it is failing now? And does anyone have a
+>     > suggestion for how to fix it other than changing "Imports:
+>     Biostrings"
+>     > to "Depends: Biostrings"?
+>     >
+>     If in a clean R session you run Biostrings::AAStringSet (in order to
+>     print the object), do you see a function?? I see
+>
+>     ? function (x = character(), start = NA, end = NA, width = NA,
+>     ? ? ?use.names = TRUE)
+>     ? XStringSet("AA", x, start = start, end = end, width = width,
+>     ? ? ?use.names = use.names)
+>     ? <bytecode: 0x41b9943c8>
+>     ? <environment: namespace:Biostrings>
+>
+>     Do you see the same thing if you add a line
+>
+>     ? ?print(Biostrings::AAStringSet)
+>
+>     to your function to run before it fails?
+>
+>     Duncan Murdoch
+>
+>     ______________________________________________
+>     R-package-devel at r-project.org mailing list
+>     https://stat.ethz.ch/mailman/listinfo/r-package-devel
+>
+
+	[[alternative HTML version deleted]]
+
+
+From kev|n@r@coombe@ @end|ng |rom gm@||@com  Wed Dec  9 02:01:16 2026
+From: kev|n@r@coombe@ @end|ng |rom gm@||@com (Kevin R. Coombes)
+Date: Tue, 8 Dec 2026 20:01:16 -0500
+Subject: [R-pkg-devel] 
+ Imports failing when class and constructor function
+ have the same name
+In-Reply-To: <e9e0ba08-1e09-47cb-96be-a3b9698975b4@gmail.com>
+References: <a43eb824-9db2-4e94-95c3-7c932f77f7cf@gmail.com>
+ <e9e0ba08-1e09-47cb-96be-a3b9698975b4@gmail.com>
+Message-ID: <3865de79-e713-4734-9506-03ba4755f2da@gmail.com>
+
+When I print Biostrings:AAStringSet in a fresh R session, I see the same 
+function that you see.
+When I put the print statement at the start of the function, I see the 
+same thing. But I still get
+ ?the annoying error that says "Could not find function "AAStringSet"". 
+This happens
+ ?regardless of whether I write the call just as "AAStringSet" or as the 
+fully qualified
+"Biostrings::AAStringSet".
+
+Here's what's even more annoying. the current version of my 
+"alignCluster" function contains
+this fragment of code:
+
+ ? sva? <- try(align(enc, mysub, gapO, gapE), silent = TRUE) # align 
+using ClustalW
+ ? if (inherits(sva, "try-error")) {
+ ? ? warning(attr(sva, "condition")$message, "\n")
+ ? ? return(NULL)
+ ? }
+
+The function it calls ('align") now contains the following fragment:
+
+ ? AAfun <- Biostrings::AAStringSet
+ ? cat("Using:", class(AAfun), "\n\t", file = stderr())
+ ? str(AAfun)
+ ? babel <- AAfun(tempaa) # pretend we have proteins
+ ? cat("babel is an", class(babel), "\n", file = stderr())
+
+Here is the output when I try to run the example from the "alignCluster" 
+man page:
+
+ > ab <- alignCluster(seqs, mysub)
+Using: function
+ ? ? function (x = character(), start = NA, end = NA, width = NA, 
+use.names = TRUE)
+babel is an AAStringSet
+
+But I still get a try-error after that.
+
+*AAARRRGGHHH!!*
+I think this means that the error is really with one of the later lines 
+of code, which
+at the moment only works if Biostrings is loaded with an explicit call 
+to library
+(or using Depends instead of Imports). Taking out the "try" that had 
+been wrapped
+around the call in my own code forever, it turns out that the offensive 
+line (from a traceback)
+looks like
+*do.call(paste0(type, "StringSet"), list(chrs))
+*inside the multiple sequence alignment function, msa::msa. (That paste0 
+command
+creates the name AAStringSet, since type = "AA".)
+
+So, I downloaded the source files for "msa" and looked at its NAMESPACE 
+file. Which contains the line
+ ? ? importFrom(Biostrings, BStringSet, writeXStringSet)
+and says nothing about AAStringSet. So, the real problem is with msa, 
+and I don't have any idea how
+to fix my package without getting the msa authors to fix theirs.
+
+But thanks for the suggestion, Duncan, since it let me convince myself 
+that my code wasn't at fault.
+
+Best,
+ ? ? Kevin
+
+On 12/8/2026 3:52 PM, Duncan Murdoch wrote:
+> On 2026-12-08 3:35 p.m., Kevin R. Coombes wrote:
+>> Hello,
+>>
+>> A package that I have had on CRAN for some time has started failing in
+>> the newest version of R (4.6.2) and of BioConductor (3.24).
+>>
+>> The package is called SVAlignR. (Source is available at
+>> gitlab.com/krcoombes/clonefinderpkg, in the subfolder "pkg/SVAlignR").
+>> The package uses a function, "AAStringSet" from the "Biostrings" package
+>> (version 2.82.0).
+>>
+>> My DESCRIPTION file includes the line
+>> ? ? ?Imports: Biostrings
+>> and my NAMESPACE file includes the line
+>> ? ? ?importFrom("Biostrings", "AAStringSet")
+>>
+>> However, the following line in the code of one of my internal functions
+>> ? ? ?sva? <- try(align(enc, mysub, gapO, gapE), silent = TRUE)
+>> fails. It returns a "try-error" with the message
+>> ? ? ?could not find function "AAStringSet"
+>>
+>> When running the code line-by-line, I get the same error. However, if I
+>> explicitly invoke the instruction
+>> ? ? ?library(Biostrings)
+>> the error goes away, and the function works as expected. However, it is
+>> also worth noting that when simply calling
+>> ? ? ?requireNamespace("Biostrings")
+>> without the call to "library", the error persists. Also, changing the
+>> function call internally to my "align" function to use the fully
+>> qualified form Biostrings::AAStringSet also does not get rid of the 
+>> error.
+>>
+>> It is probably also worth noting that Biostrings exports both a *class*
+>> called "AAStringSet" and a *function*? called "AAStringSet" (which is
+>> used to construct objects of the class).
+>>
+>> This code worked in several previous version of R and of BioConductor.
+>> Does anyone know why it is failing now? And does anyone have a
+>> suggestion for how to fix it other than changing "Imports: Biostrings"
+>> to "Depends: Biostrings"?
+>>
+> If in a clean R session you run Biostrings::AAStringSet (in order to 
+> print the object), do you see a function?? I see
+>
+> ?function (x = character(), start = NA, end = NA, width = NA,
+> ??? use.names = TRUE)
+> ?XStringSet("AA", x, start = start, end = end, width = width,
+> ??? use.names = use.names)
+> ?<bytecode: 0x41b9943c8>
+> ?<environment: namespace:Biostrings>
+>
+> Do you see the same thing if you add a line
+>
+> ? print(Biostrings::AAStringSet)
+>
+> to your function to run before it fails?
+>
+> Duncan Murdoch
+
+	[[alternative HTML version deleted]]
+
+
+From murdoch@dunc@n @end|ng |rom gm@||@com  Wed Dec  9 10:35:03 2026
+From: murdoch@dunc@n @end|ng |rom gm@||@com (Duncan Murdoch)
+Date: Wed, 9 Dec 2026 04:35:03 -0500
+Subject: [R-pkg-devel] 
+ Imports failing when class and constructor function
+ have the same name
+In-Reply-To: <3865de79-e713-4734-9506-03ba4755f2da@gmail.com>
+References: <a43eb824-9db2-4e94-95c3-7c932f77f7cf@gmail.com>
+ <e9e0ba08-1e09-47cb-96be-a3b9698975b4@gmail.com>
+ <3865de79-e713-4734-9506-03ba4755f2da@gmail.com>
+Message-ID: <0f95005e-8935-4f92-8d56-0251d95aeabd@gmail.com>
+
+The next thing I'd try is to use
+
+   options(error = recover)
+
+When the error occurs, this causes R to drop into the browser.  You'll 
+be offered a selection of active contexts where you can view variables. 
+I'd try printing AAStringSet from those, and see if somehow the regular 
+one has been replaced.
+
+If it looks okay, try executing (in the right context) exactly the line 
+that triggers the error and see if you still get it.
+
+At this point, my guesses about the cause are:
+
+  - Some low level code is writing out of bounds, and messing up R 
+internals.  I think this isn't in your package, because I don't see low 
+level code there.
+
+  - R 4.6.2 has a new bug.  Or maybe the bug has always been there, but 
+it was hidden until R 4.6.2.
+
+  - Some function is doing tricky things with environments that mess up 
+the environment at the time the call occurs.  (This seems unlikely, 
+since Biostrings::AAStringSet has the same problem.)
+
+Duncan Murdoch
+
+
+On 2026-12-08 8:01 p.m., Kevin R. Coombes wrote:
+> When I print Biostrings:AAStringSet in a fresh R session, I see the same 
+> function that you see.
+> When I put the print statement at the start of the function, I see the 
+> same thing. But I still get
+>  ?the annoying error that says "Could not find function "AAStringSet"". 
+> This happens
+>  ?regardless of whether I write the call just as "AAStringSet" or as the 
+> fully qualified
+> "Biostrings::AAStringSet".
+> 
+> Here's what's even more annoying. the current version of my 
+> "alignCluster" function contains
+> this fragment of code:
+> 
+>  ? sva? <- try(align(enc, mysub, gapO, gapE), silent = TRUE) # align 
+> using ClustalW
+>  ? if (inherits(sva, "try-error")) {
+>  ? ? warning(attr(sva, "condition")$message, "\n")
+>  ? ? return(NULL)
+>  ? }
+> 
+> The function it calls ('align") now contains the following fragment:
+> 
+>  ? AAfun <- Biostrings::AAStringSet
+>  ? cat("Using:", class(AAfun), "\n\t", file = stderr())
+>  ? str(AAfun)
+>  ? babel <- AAfun(tempaa) # pretend we have proteins
+>  ? cat("babel is an", class(babel), "\n", file = stderr())
+> 
+> Here is the output when I try to run the example from the "alignCluster" 
+> man page:
+> 
+>  > ab <- alignCluster(seqs, mysub)
+> Using: function
+>  ? ? function (x = character(), start = NA, end = NA, width = NA, 
+> use.names = TRUE)
+> babel is an AAStringSet
+> 
+> But I still get a try-error after that.
+> 
+> *AAARRRGGHHH!!*
+> I think this means that the error is really with one of the later lines 
+> of code, which
+> at the moment only works if Biostrings is loaded with an explicit call 
+> to library
+> (or using Depends instead of Imports). Taking out the "try" that had 
+> been wrapped
+> around the call in my own code forever, it turns out that the offensive 
+> line (from a traceback)
+> looks like
+> *do.call(paste0(type, "StringSet"), list(chrs))
+> *inside the multiple sequence alignment function, msa::msa. (That paste0 
+> command
+> creates the name AAStringSet, since type = "AA".)
+> 
+> So, I downloaded the source files for "msa" and looked at its NAMESPACE 
+> file. Which contains the line
+>  ? ? importFrom(Biostrings, BStringSet, writeXStringSet)
+> and says nothing about AAStringSet. So, the real problem is with msa, 
+> and I don't have any idea how
+> to fix my package without getting the msa authors to fix theirs.
+> 
+> But thanks for the suggestion, Duncan, since it let me convince myself 
+> that my code wasn't at fault.
+> 
+> Best,
+>  ? ? Kevin
+> 
+> On 12/8/2026 3:52 PM, Duncan Murdoch wrote:
+>> On 2026-12-08 3:35 p.m., Kevin R. Coombes wrote:
+>>> Hello,
+>>>
+>>> A package that I have had on CRAN for some time has started failing in
+>>> the newest version of R (4.6.2) and of BioConductor (3.24).
+>>>
+>>> The package is called SVAlignR. (Source is available at
+>>> gitlab.com/krcoombes/clonefinderpkg, in the subfolder "pkg/SVAlignR").
+>>> The package uses a function, "AAStringSet" from the "Biostrings" package
+>>> (version 2.82.0).
+>>>
+>>> My DESCRIPTION file includes the line
+>>> ? ? ?Imports: Biostrings
+>>> and my NAMESPACE file includes the line
+>>> ? ? ?importFrom("Biostrings", "AAStringSet")
+>>>
+>>> However, the following line in the code of one of my internal functions
+>>> ? ? ?sva? <- try(align(enc, mysub, gapO, gapE), silent = TRUE)
+>>> fails. It returns a "try-error" with the message
+>>> ? ? ?could not find function "AAStringSet"
+>>>
+>>> When running the code line-by-line, I get the same error. However, if I
+>>> explicitly invoke the instruction
+>>> ? ? ?library(Biostrings)
+>>> the error goes away, and the function works as expected. However, it is
+>>> also worth noting that when simply calling
+>>> ? ? ?requireNamespace("Biostrings")
+>>> without the call to "library", the error persists. Also, changing the
+>>> function call internally to my "align" function to use the fully
+>>> qualified form Biostrings::AAStringSet also does not get rid of the 
+>>> error.
+>>>
+>>> It is probably also worth noting that Biostrings exports both a *class*
+>>> called "AAStringSet" and a *function*? called "AAStringSet" (which is
+>>> used to construct objects of the class).
+>>>
+>>> This code worked in several previous version of R and of BioConductor.
+>>> Does anyone know why it is failing now? And does anyone have a
+>>> suggestion for how to fix it other than changing "Imports: Biostrings"
+>>> to "Depends: Biostrings"?
+>>>
+>> If in a clean R session you run Biostrings::AAStringSet (in order to 
+>> print the object), do you see a function?? I see
+>>
+>> ?function (x = character(), start = NA, end = NA, width = NA,
+>> ??? use.names = TRUE)
+>> ?XStringSet("AA", x, start = start, end = end, width = width,
+>> ??? use.names = use.names)
+>> ?<bytecode: 0x41b9943c8>
+>> ?<environment: namespace:Biostrings>
+>>
+>> Do you see the same thing if you add a line
+>>
+>> ? print(Biostrings::AAStringSet)
+>>
+>> to your function to run before it fails?
+>>
+>> Duncan Murdoch
+>
+
+
+From kev|n@r@coombe@ @end|ng |rom gm@||@com  Wed Dec  9 11:19:42 2026
+From: kev|n@r@coombe@ @end|ng |rom gm@||@com (Kevin R. Coombes)
+Date: Wed, 9 Dec 2026 05:19:42 -0500
+Subject: [R-pkg-devel] NAMESPACEs and working around forced "inheritance" of
+ Depends
+Message-ID: <faba12b0-1fe5-44f5-b01a-40305dd624d1@gmail.com>
+
+Hello,
+
+In a previous (related) post, I described an error in my SVAlignR 
+package that was discovered when? moving to R 4.6.2 and BioConductor 
+3.24. Following a helpful suggestion from Duncan Murdoch, I eventually 
+figured out that the problem was as follows:
+
+One of my functions called msa::msa, which caused it in turn to try to 
+call Biostrings::AAStringSet. However, the DESCRIPTION file for msa uses
+ ? ? Depends: Biostrings
+and its NAMESPACE file says:
+|importFrom(Biostrings, BStringSet, writeXStringSet)|
+
+Asa result, if I simply Import msa into my package, this call fails. But 
+I really didn't want to use Depends for either msa or Biostrings, since 
+they both pull lots of other things into the global namespace, and end 
+up masking many base commands.
+
+In case anyone else runs into a similar problem, I am writing this note 
+to explain how to work around it. My code now defines
+ ? ? AAStringSet <- Biostrings::AAStringSet
+and exports this symbol in my NAMESPACE file. Thus, msa can find what it 
+needs, and I only add one symbol to the user's namespace instead of 
+hundreds.
+
+Best,
+ ? ? Kevin
+	[[alternative HTML version deleted]]
+
+
