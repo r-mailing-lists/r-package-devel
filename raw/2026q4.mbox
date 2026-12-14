@@ -4106,3 +4106,41 @@ wrote:
 	[[alternative HTML version deleted]]
 
 
+From m@||||@t@+r @end|ng |rom m@||box@org  Mon Dec 14 09:18:42 2026
+From: m@||||@t@+r @end|ng |rom m@||box@org (=?utf-8?Q?Stefan_M=C3=B6ding?=)
+Date: Mon, 14 Dec 2026 09:18:42 +0100
+Subject: [R-pkg-devel] Failing CRAN incoming check caused by missing LaTeX
+ package
+Message-ID: <m2se002s2l.fsf@athena.moeding.net>
+
+Hi,
+
+I?m trying to resubmit a package on CRAN.  The package needed a small
+fix due to S4 changes coming with the next release.  I?m running tests
+on Github using R-devel, so I?m pretty confident the package is good.
+
+The incoming checks for Windows and Debian return status OK:
+https://win-builder.r-project.org/incoming_pretest/usl_3.1.1_20261212_085522/Windows/00check.log
+https://win-builder.r-project.org/incoming_pretest/usl_3.1.1_20261212_085522/Debian/00check.log
+
+But there is another incoming check that fails:
+https://win-builder.r-project.org/incoming_pretest/usl_3.1.1_20261212_085522/specialChecks/macdev/package/00check.log
+
+The failure happens during a rebuild of the package vignette and it is
+caused by a LaTeX package that seems to be missing on the test machine
+(aarch64-apple-darwin23 using R-devel).
+
+The vignette has been like this for years and it builds without problems
+on the other machines running incoming checks (see above logs).  It
+seems that the setup on the Mac is different from the other machines.
+
+Is this intentional?  Can I somehow define the list of packages needed
+for the vignette or is this a planned transition to support only
+a defined subset of LaTeX packages?
+
+Regards,
+
+-- 
+Stefan
+
+

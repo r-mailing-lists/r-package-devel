@@ -257,6 +257,23 @@
       "thread_depth": 4,
       "month": "2026-12",
       "source_url": "https://stat.ethz.ch/pipermail/r-package-devel/2026q4/012633.html"
+    },
+    {
+      "id": "msg-7e2ab4971c75",
+      "message_id": "<m2se002s2l.fsf@athena.moeding.net>",
+      "from_name": "Stefan Möding",
+      "from_email_hash": "7517e608e9bab5c1935d48e108997c44deed4e6e4397c42e0e0b1067b51337ed",
+      "date": "2026-12-14T08:18:42Z",
+      "subject": "[R-pkg-devel] Failing CRAN incoming check caused by missing LaTeX package",
+      "subject_clean": "[R-pkg-devel] Failing CRAN incoming check caused by missing LaTeX package",
+      "in_reply_to": null,
+      "references": [],
+      "body_plain": "Hi,\n\nI’m trying to resubmit a package on CRAN.  The package needed a small\nfix due to S4 changes coming with the next release.  I’m running tests\non Github using R-devel, so I’m pretty confident the package is good.\n\nThe incoming checks for Windows and Debian return status OK:\nhttps://win-builder.r-project.org/incoming_pretest/usl_3.1.1_20261212_085522/Windows/00check.log\nhttps://win-builder.r-project.org/incoming_pretest/usl_3.1.1_20261212_085522/Debian/00check.log\n\nBut there is another incoming check that fails:\nhttps://win-builder.r-project.org/incoming_pretest/usl_3.1.1_20261212_085522/specialChecks/macdev/package/00check.log\n\nThe failure happens during a rebuild of the package vignette and it is\ncaused by a LaTeX package that seems to be missing on the test machine\n(aarch64-apple-darwin23 using R-devel).\n\nThe vignette has been like this for years and it builds without problems\non the other machines running incoming checks (see above logs).  It\nseems that the setup on the Mac is different from the other machines.\n\nIs this intentional?  Can I somehow define the list of packages needed\nfor the vignette or is this a planned transition to support only\na defined subset of LaTeX packages?\n\nRegards,\n\n-- \nStefan",
+      "body_snippet": "Hi,\n\nI’m trying to resubmit a package on CRAN.  The package needed a small\nfix due to S4 changes coming with the next release.  I’m running tests\non Github using R-devel, so I’m pretty confident the p",
+      "thread_id": "thread-7e2ab4971c75",
+      "thread_depth": 0,
+      "month": "2026-12",
+      "source_url": "https://stat.ethz.ch/pipermail/r-package-devel/2026q4/012634.html"
     }
   ],
   "threads": [
@@ -307,6 +324,17 @@
       "started": "2026-12-09T10:19:42Z",
       "last_reply": "2026-12-09T13:31:44Z",
       "root_message_id": "msg-f8ddc651fd27"
+    },
+    {
+      "id": "thread-7e2ab4971c75",
+      "subject": "[R-pkg-devel] Failing CRAN incoming check caused by missing LaTeX package",
+      "message_count": 1,
+      "participants": [
+        "Stefan Möding"
+      ],
+      "started": "2026-12-14T08:18:42Z",
+      "last_reply": "2026-12-14T08:18:42Z",
+      "root_message_id": "msg-7e2ab4971c75"
     }
   ]
 }
