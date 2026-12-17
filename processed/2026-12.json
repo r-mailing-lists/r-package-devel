@@ -274,6 +274,25 @@
       "thread_depth": 0,
       "month": "2026-12",
       "source_url": "https://stat.ethz.ch/pipermail/r-package-devel/2026q4/012634.html"
+    },
+    {
+      "id": "msg-c7bf6618534b",
+      "message_id": "<e6eff18e-5075-4932-91dd-eef54bc734ee@R-project.org>",
+      "from_name": "Simon Urbanek",
+      "from_email_hash": "0f7a36ede18d495e19236834ee83f5b20722f5d7cec3588576a59851b948b51a",
+      "date": "2026-12-16T17:32:49Z",
+      "subject": "[R-pkg-devel]  Failing CRAN incoming check caused by missing LaTeX package",
+      "subject_clean": "[R-pkg-devel]  Failing CRAN incoming check caused by missing LaTeX package",
+      "in_reply_to": "<m2se002s2l.fsf@athena.moeding.net>",
+      "references": [
+        "<m2se002s2l.fsf@athena.moeding.net>"
+      ],
+      "body_plain": "Stefan,\n\nthe macOS test machine uses the standard TinyTeX installation[1] so what \nit means that the TeX package you use is not part of it. If you have \nmore obscure package that you require you can ask for it to be included \nin the TinyTeX installation (see above). Historically, we used full \nMacTeX, but that was more tedious to keep updated due to its size so the \nmacdev VMs are kept smaller to enable faster cycling of checks. If the \nmissing sty file is the only issue then that shouldn't necessarily be a \nproblem.\n\nCheers,\nSimon\n\n[1] - https://github.com/rstudio/tinytex-releases\n\n\nOn 14 Dec 2026, at 09:18, Stefan Möding via R-package-devel \n<r-package-devel at r-project.org> wrote:\n> Hi,\n> \n> I’m trying to resubmit a package on CRAN.  The package needed a small\n> fix due to S4 changes coming with the next release.  I’m running tests\n> on Github using R-devel, so I’m pretty confident the package is good.\n> \n> The incoming checks for Windows and Debian return status OK:\n> https://win-builder.r-project.org/incoming_pretest/usl_3.1.1_20261212_085522/Windows/00check.log\n> https://win-builder.r-project.org/incoming_pretest/usl_3.1.1_20261212_085522/Debian/00check.log\n> \n> But there is another incoming check that fails:\n> https://win-builder.r-project.org/incoming_pretest/usl_3.1.1_20261212_085522/specialChecks/macdev/package/00check.log\n> \n> The failure happens during a rebuild of the package vignette and it is\n> caused by a LaTeX package that seems to be missing on the test machine\n> (aarch64-apple-darwin23 using R-devel).\n> \n> The vignette has been like this for years and it builds without \n> problems\n> on the other machines running incoming checks (see above logs).  It\n> seems that the setup on the Mac is different from the other machines.\n> \n> Is this intentional?  Can I somehow define the list of packages needed\n> for the vignette or is this a planned transition to support only\n> a defined subset of LaTeX packages?\n> \n> Regards,",
+      "body_snippet": "Stefan,\n\nthe macOS test machine uses the standard TinyTeX installation[1] so what \nit means that the TeX package you use is not part of it. If you have \nmore obscure package that you require you can a",
+      "thread_id": "thread-7e2ab4971c75",
+      "thread_depth": 1,
+      "month": "2026-12",
+      "source_url": "https://stat.ethz.ch/pipermail/r-package-devel/2026q4/012635.html"
     }
   ],
   "threads": [
@@ -328,12 +347,13 @@
     {
       "id": "thread-7e2ab4971c75",
       "subject": "[R-pkg-devel] Failing CRAN incoming check caused by missing LaTeX package",
-      "message_count": 1,
+      "message_count": 2,
       "participants": [
+        "Simon Urbanek",
         "Stefan Möding"
       ],
       "started": "2026-12-14T08:18:42Z",
-      "last_reply": "2026-12-14T08:18:42Z",
+      "last_reply": "2026-12-16T17:32:49Z",
       "root_message_id": "msg-7e2ab4971c75"
     }
   ]

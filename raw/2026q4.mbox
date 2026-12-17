@@ -4144,3 +4144,60 @@ Regards,
 Stefan
 
 
+From @|mon@urb@nek @end|ng |rom R-project@org  Wed Dec 16 18:32:49 2026
+From: @|mon@urb@nek @end|ng |rom R-project@org (Simon Urbanek)
+Date: Wed, 16 Dec 2026 18:32:49 +0100
+Subject: [R-pkg-devel] 
+ Failing CRAN incoming check caused by missing LaTeX package
+In-Reply-To: <m2se002s2l.fsf@athena.moeding.net>
+References: <m2se002s2l.fsf@athena.moeding.net>
+Message-ID: <e6eff18e-5075-4932-91dd-eef54bc734ee@R-project.org>
+
+Stefan,
+
+the macOS test machine uses the standard TinyTeX installation[1] so what 
+it means that the TeX package you use is not part of it. If you have 
+more obscure package that you require you can ask for it to be included 
+in the TinyTeX installation (see above). Historically, we used full 
+MacTeX, but that was more tedious to keep updated due to its size so the 
+macdev VMs are kept smaller to enable faster cycling of checks. If the 
+missing sty file is the only issue then that shouldn't necessarily be a 
+problem.
+
+Cheers,
+Simon
+
+[1] - https://github.com/rstudio/tinytex-releases
+
+
+On 14 Dec 2026, at 09:18, Stefan M?ding via R-package-devel 
+<r-package-devel at r-project.org> wrote:
+> Hi,
+> 
+> I?m trying to resubmit a package on CRAN.  The package needed a small
+> fix due to S4 changes coming with the next release.  I?m running tests
+> on Github using R-devel, so I?m pretty confident the package is good.
+> 
+> The incoming checks for Windows and Debian return status OK:
+> https://win-builder.r-project.org/incoming_pretest/usl_3.1.1_20261212_085522/Windows/00check.log
+> https://win-builder.r-project.org/incoming_pretest/usl_3.1.1_20261212_085522/Debian/00check.log
+> 
+> But there is another incoming check that fails:
+> https://win-builder.r-project.org/incoming_pretest/usl_3.1.1_20261212_085522/specialChecks/macdev/package/00check.log
+> 
+> The failure happens during a rebuild of the package vignette and it is
+> caused by a LaTeX package that seems to be missing on the test machine
+> (aarch64-apple-darwin23 using R-devel).
+> 
+> The vignette has been like this for years and it builds without 
+> problems
+> on the other machines running incoming checks (see above logs).  It
+> seems that the setup on the Mac is different from the other machines.
+> 
+> Is this intentional?  Can I somehow define the list of packages needed
+> for the vignette or is this a planned transition to support only
+> a defined subset of LaTeX packages?
+> 
+> Regards,
+
+
